@@ -16,11 +16,23 @@ const garantirAudio = (): AudioContext | null => {
     if (!Ctor) return null;
     ac = new Ctor();
     master = ac.createGain();
-    master.gain.value = 0.22;
+    // Volume geral 1,0 (era 0,22) desde 23/11/2026: no evento o Gelatina soou
+    // muito mais baixo que o Genius. Com 0,22 o pico efetivo de cada nota ficava
+    // entre 0,02 e 0,05; agora fica entre 0,10 e 0,24, o mesmo nível do Genius
+    // (pico 0,18). Ver docs/decisoes/gelatina-volume-do-som.md.
+    master.gain.value = 1.0;
     const lp = ac.createBiquadFilter();
     lp.type = 'lowpass';
     lp.frequency.value = 2600;
-    master.connect(lp).connect(ac.destination);
+    // Limitador: com o volume maior, um acorde de várias notas somadas poderia
+    // passar de 1,0 e estalar. O compressor só age perto do teto.
+    const limitador = ac.createDynamicsCompressor();
+    limitador.threshold.value = -6;
+    limitador.knee.value = 6;
+    limitador.ratio.value = 12;
+    limitador.attack.value = 0.003;
+    limitador.release.value = 0.2;
+    master.connect(lp).connect(limitador).connect(ac.destination);
     return ac;
 };
 
