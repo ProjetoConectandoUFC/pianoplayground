@@ -29,6 +29,13 @@ let started = false;
 
 export function initGenius() {
   const ui = {
+    app: document.getElementById('app'),
+    fase: document.getElementById('fase'),
+    faseTexto: document.getElementById('fase-texto'),
+    faseNotas: document.getElementById('fase-notas'),
+    fasePrazo: document.getElementById('fase-prazo'),
+    fasePrazoBarra: document.getElementById('fase-prazo-barra'),
+    fasePrazoTexto: document.getElementById('fase-prazo-texto'),
     stageIndicator: document.getElementById('stage-indicator'),
     message: document.getElementById('message'),
     melodyName: document.getElementById('melody-name'),
@@ -122,6 +129,94 @@ export function initGenius() {
     ui.stageIndicator.classList.add('hidden');
   }
 
+  // ─── Faixa de fase: memorizar ou tocar (23/11/2026) ───
+  // Nos testes com o público, a frase pequena ("Ouça e veja a melodia…" /
+  // "Sua vez!") não bastava: muita gente tocava durante a demonstração ou não
+  // percebia que ela tinha acabado. A fase agora aparece em quatro canais ao
+  // mesmo tempo: faixa grande no lugar do título, contorno do piano na cor da
+  // fase, uma bolinha por nota (quantas faltam) e um sinal sonoro na virada.
+  // O atributo data-fase fica no #app (o espelho do telão copia), e o CSS
+  // troca título, faixa e contorno a partir dele.
+  const FASE_TEXTO = { memorizar: 'Memorize', tocar: 'Sua vez!' };
+  function mostrarFase(fase, total) {
+    ui.app.dataset.fase = fase;
+    ui.faseTexto.textContent = FASE_TEXTO[fase];
+    ui.faseNotas.innerHTML = '<span class="fase-nota"></span>'.repeat(total || 0);
+    ui.fase.classList.remove('hidden');
+  }
+  function esconderFase() {
+    delete ui.app.dataset.fase;
+    ui.fase.classList.add('hidden');
+    ui.fase.classList.remove('balanca-a', 'balanca-b');
+    ui.faseNotas.innerHTML = '';
+    esconderPrazo();
+  }
+  // Acende as bolinhas até a nota `feitas` (1 = primeira); a última acesa
+  // ganha um pulo, para o olho acompanhar a nota da vez.
+  function marcarNotas(feitas) {
+    const bolinhas = ui.faseNotas.children;
+    for (let i = 0; i < bolinhas.length; i++) {
+      bolinhas[i].classList.toggle('feita', i < feitas);
+      bolinhas[i].classList.toggle('atual', i === feitas - 1);
+    }
+  }
+  Game.on('progresso', ({ feitas }) => marcarNotas(feitas));
+
+  // ─── Prazo da próxima nota (23/11/2026) ───
+  // O jogo já encerrava a rodada por "Tempo esgotado" quando o jogador ficava
+  // parado, mas sem avisar. Agora a vez do jogador mostra uma barra que
+  // esvazia e os segundos restantes; nos 3 últimos, os dois ficam coral.
+  // A barra anda por animação CSS (duração em --prazo-ms), alternando duas
+  // classes para reiniciar a cada nota também no telão. O texto é atualizado
+  // a cada 200ms (o espelho copia o texto).
+  const PRAZO_URGENTE_MS = 3000;
+  let prazoFim = 0;
+  let prazoPrimeira = false;
+  let prazoTimer = null;
+  let prazoPar = false;
+  function atualizarPrazoTexto() {
+    const resta = Math.max(0, prazoFim - performance.now());
+    const s = Math.ceil(resta / 1000);
+    // O texto diz a regra inteira: o tempo e o que acontece quando ele acaba
+    ui.fasePrazoTexto.textContent =
+      `${s} s para a ${prazoPrimeira ? 'primeira' : 'próxima'} nota, ou a rodada acaba`;
+    ui.fasePrazo.classList.toggle('urgente', resta <= PRAZO_URGENTE_MS);
+  }
+  function pararPrazo() {
+    if (prazoTimer) { clearInterval(prazoTimer); prazoTimer = null; }
+  }
+  Game.on('prazo', ({ ms, primeira }) => {
+    pararPrazo();
+    if (ms == null) {
+      // Fim da vez (acerto final ou derrota): a barra para onde estava
+      ui.fasePrazo.classList.add('parado');
+      return;
+    }
+    prazoFim = performance.now() + ms;
+    prazoPrimeira = !!primeira;
+    prazoPar = !prazoPar;
+    ui.fasePrazo.style.setProperty('--prazo-ms', `${ms}ms`);
+    ui.fasePrazo.classList.remove('hidden', 'parado', 'corre-a', 'corre-b');
+    ui.fasePrazo.classList.add(prazoPar ? 'corre-a' : 'corre-b');
+    atualizarPrazoTexto();
+    prazoTimer = setInterval(atualizarPrazoTexto, 200);
+  });
+  function esconderPrazo() {
+    pararPrazo();
+    ui.fasePrazo.classList.add('hidden');
+    ui.fasePrazo.classList.remove('urgente', 'parado', 'corre-a', 'corre-b');
+  }
+  // Tocou durante a demonstração: a faixa balança, avisando que ainda não é a
+  // vez. Alterna entre duas classes (duas animações iguais com nomes
+  // diferentes) para reiniciar o balanço também no telão, que só recebe a
+  // classe final de cada mudança.
+  let balancoPar = false;
+  Game.on('cedo', () => {
+    balancoPar = !balancoPar;
+    ui.fase.classList.remove('balanca-a', 'balanca-b');
+    ui.fase.classList.add(balancoPar ? 'balanca-a' : 'balanca-b');
+  });
+
   function showCountdown(n) {
     ui.countdown.innerHTML = `<div class="countdown-num">${n}</div>`;
     ui.countdown.classList.remove('hidden');
@@ -162,49 +257,48 @@ export function initGenius() {
     nextAction2 = null;
   }
 
+  // Pontuação e estrelas saíram dos cartões (23/11/2026): acertar as notas já
+  // vale para passar, então um número de 0 a 100 e de 1 a 3 estrelas entre os
+  // estágios confundia o público. Os elementos continuam no markup, ocultos.
+  function esconderPontuacao() {
+    ui.overlayScore.style.display = 'none';
+    ui.overlayStars.style.display = 'none';
+  }
+
   // Fim do modo fácil com os três estágios vencidos: convite ao desafio.
-  function showEasyComplete({ score, label, stars }) {
+  function showEasyComplete() {
     ui.overlay.classList.remove('hidden', 'lose', 'win');
     ui.overlay.classList.add('win', 'champion');
     ui.overlayTitle.textContent = 'Modo fácil concluído!';
     ui.overlayTitle.className = 'overlay-title win';
     setOverlayBadge(3);
-    ui.overlayScore.textContent = String(score);
-    ui.overlayScore.style.display = 'block';
-    ui.overlayStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    ui.overlayStars.style.display = 'block';
-    ui.overlaySub.textContent = `${label} · Você venceu os três estágios. Que tal encarar as melodias completas no modo desafio?`;
+    esconderPontuacao();
+    ui.overlaySub.textContent = 'Você venceu os três estágios. Que tal encarar as melodias completas no modo desafio?';
     ui.overlayBtn.textContent = 'Avançar para o modo desafio →';
     nextAction = 'desafio';
     showSecondButton('Jogar o fácil de novo', 'restart');
   }
 
-  function showInterimWin({ score, label, stars, sub, level }) {
+  function showInterimWin({ level }) {
     ui.overlay.classList.remove('hidden', 'lose', 'champion');
     ui.overlay.classList.add('win');
     ui.overlayTitle.textContent = `Estágio ${level} conquistado!`;
     ui.overlayTitle.className = 'overlay-title win';
     setOverlayBadge(level);
-    ui.overlayScore.textContent = String(score);
-    ui.overlayScore.style.display = 'block';
-    ui.overlayStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    ui.overlayStars.style.display = 'block';
-    ui.overlaySub.textContent = `${label} · ${sub}`;
+    esconderPontuacao();
+    ui.overlaySub.textContent = 'Você acertou todas as notas. No próximo estágio, a melodia fica mais longa.';
     ui.overlayBtn.textContent = 'Próximo estágio →';
     nextAction = 'continue';
   }
 
-  function showChampion({ score, label, stars, sub }) {
+  function showChampion() {
     ui.overlay.classList.remove('hidden', 'lose', 'win');
     ui.overlay.classList.add('win', 'champion');
     ui.overlayTitle.textContent = 'Mestre do Piano!';
     ui.overlayTitle.className = 'overlay-title win';
     setOverlayBadge(3);
-    ui.overlayScore.textContent = String(score);
-    ui.overlayScore.style.display = 'block';
-    ui.overlayStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    ui.overlayStars.style.display = 'block';
-    ui.overlaySub.textContent = `${label} · Procure nossa equipe no stand pra retirar o Brinde Premium!`;
+    esconderPontuacao();
+    ui.overlaySub.textContent = 'Procure nossa equipe no stand pra retirar o Brinde Premium!';
     // Fim do desafio: a próxima pessoa começa do fácil, com outra música
     ui.overlayBtn.textContent = 'Nova partida';
     nextAction = 'rodizio';
@@ -304,6 +398,7 @@ export function initGenius() {
         loseToken++;
         clearTomatoes(true);
         hideCountdown();
+        esconderFase();
         // Antes da partida a pílula já mostra o estágio de partida (layout aprovado)
         showStageIndicator(1);
         hideOverlay();
@@ -317,6 +412,7 @@ export function initGenius() {
         clearTomatoes(true);
         hideCountdown();
         hideOverlay();
+        esconderFase();
         showStageIndicator(payload.level);
         setMessage('Prepare-se!');
         setMelodyName(`Sua música: ${payload.melodyName}`);
@@ -326,16 +422,19 @@ export function initGenius() {
         break;
       case Game.States.DEMO:
         hideCountdown();
-        setMessage('Ouça e veja a melodia…');
+        mostrarFase('memorizar', payload.total);
+        setMessage('Observe as teclas amarelas e ouça. Espere para tocar.');
         break;
       case Game.States.INPUT:
-        setMessage('Sua vez! Toque a melodia.');
+        mostrarFase('tocar', payload.total);
+        setMessage('Toque as mesmas notas, na mesma ordem.');
         // Reinicia animação para dar sinal visual claro de "input aberto"
         ui.message.classList.remove('pulse');
         void ui.message.offsetWidth;
         ui.message.classList.add('pulse');
         break;
       case Game.States.WIN:
+        esconderFase();
         if (payload.level < MAX_LEVEL) {
           showInterimWin(payload);
           playWinJingle();
@@ -353,8 +452,14 @@ export function initGenius() {
         break;
       case Game.States.LOSE: {
         lastLoseKind = payload.kind;
+        // A faixa fica (o cartão cobre a tela depois); a bolinha da nota errada
+        // ou da que faltou fica em coral, para mostrar onde a sequência parou.
+        if (payload.kind !== 'ritmo') {
+          const b = ui.faseNotas.children[payload.pos - 1];
+          if (b) b.classList.add('erro');
+        }
         // Modo tomate: qualquer derrota leva tomate (nota errada, tempo
-        // esgotado ou ritmo irregular no desafio)
+        // esgotado; a derrota por ritmo não existe mais desde 23/11/2026)
         if (tomatoMode) {
           // Primeiro os tomates (o jogador vê a tela suja), depois o cartão.
           const token = ++loseToken;
@@ -457,7 +562,6 @@ export function initGenius() {
     }
 
     const resolved = resolveMelody(currentBaseMelody, level, modo);
-    Game.setRitmoObrigatorio(modo === 'desafio');
     Game.startRound(resolved, level);
   }
 
@@ -470,7 +574,6 @@ export function initGenius() {
     lastMelodyId = baseMelody.id;
     currentLevel = level;
     const resolved = resolveMelody(baseMelody, level, modo);
-    Game.setRitmoObrigatorio(modo === 'desafio');
     Game.startRound(resolved, level);
   }
 

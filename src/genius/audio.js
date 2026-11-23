@@ -59,6 +59,27 @@ export function playTick(emphasis = false) {
   osc.stop(now + 0.22);
 }
 
+// "Sua vez!": duas notas curtas subindo, no timbre dos ticks da contagem (seno
+// agudo), para soar como aviso do jogo e não como parte da melodia. Toca no
+// instante em que a vez passa para o jogador (testes com o público em
+// 23/11/2026: faltava um sinal claro de que a demonstração tinha acabado).
+export function playSuaVez() {
+  const ac = ensureCtx();
+  const now = ac.currentTime;
+  [[1046.5, 0], [1568, 0.11]].forEach(([freq, t0]) => {
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, now + t0);
+    gain.gain.linearRampToValueAtTime(0.16, now + t0 + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + t0 + 0.2);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(now + t0);
+    osc.stop(now + t0 + 0.24);
+  });
+}
+
 export function playWinJingle() {
   // Arpejo ascendente C E G C' e acorde sustentado
   const seq = [60, 64, 67, 72];

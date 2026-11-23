@@ -188,6 +188,149 @@
 /* Nome do modo (Fácil ou Desafio) antes do estágio, um pouco mais apagado */
 .stage-indicator .stage-modo { opacity: 0.75; }
 
+/* ─── Faixa de fase: memorizar ou tocar (23/11/2026) ───
+   Nos testes com o público a frase pequena não bastava para mostrar de quem era
+   a vez. Durante a demonstração e a resposta, a faixa aparece logo abaixo do
+   título (os dois juntos; substituir o título foi rejeitado pela equipe), em cor
+   chapada: amarelo (--demo) para memorizar, a cor do jogador (--player) para
+   tocar, as mesmas cores das teclas em cada fase. O renderer.js grava
+   data-fase="memorizar" | "tocar" no #app. */
+.fase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.6vh, 20px);
+}
+.fase.hidden { display: none; }
+.fase-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  /* Um pouco menor que o título (6,5vh), para os dois caberem acima do piano */
+  font-size: clamp(30px, 4.8vh, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  padding: 0.2em 0.75em 0.24em;
+  border-radius: 999px;
+  background: var(--demo);
+  color: var(--cn-tinta);
+  /* Sombra chapada, sem desfoque: a própria cor, 30% mais escura */
+  box-shadow: 0 0.09em 0 color-mix(in srgb, var(--demo) 70%, #000);
+}
+.fase-icone { width: 0.78em; height: 0.78em; flex: none; }
+.fase-icone-tocar { display: none; }
+#app[data-fase="tocar"] .fase-icone-memorizar { display: none; }
+#app[data-fase="tocar"] .fase-icone-tocar { display: block; }
+
+#app[data-fase="memorizar"] .fase-rotulo {
+  animation: faseEntraMemorizar 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+/* A virada para o jogador entra com um pulo maior e depois "respira" devagar
+   enquanto a vez é dele, para continuar chamando o olho */
+#app[data-fase="tocar"] .fase-rotulo {
+  background: var(--player);
+  color: var(--player-tinta);
+  box-shadow: 0 0.09em 0 color-mix(in srgb, var(--player) 70%, #000);
+  animation:
+    faseEntraTocar 560ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both,
+    faseRespira 1.6s ease-in-out 560ms infinite;
+}
+@keyframes faseEntraMemorizar {
+  0%   { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes faseEntraTocar {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes faseRespira {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.045); }
+}
+
+/* Tocou durante a demonstração: a faixa balança (duas animações iguais com
+   nomes diferentes, para reiniciar a cada toque; ver renderer.js) */
+.fase.balanca-a { animation: faseBalancaA 380ms ease-out; }
+.fase.balanca-b { animation: faseBalancaB 380ms ease-out; }
+@keyframes faseBalancaA {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-14px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes faseBalancaB {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-14px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(4px); }
+}
+
+/* Uma bolinha por nota: na demonstração acendem em amarelo conforme a melodia
+   toca (quantas notas guardar); na vez do jogador começam vazias e acendem na
+   cor dele a cada acerto (quantas faltam). Coral marca onde a sequência parou. */
+.fase-notas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 1.2vh, 16px);
+}
+.fase-nota {
+  width: clamp(14px, 2vh, 26px);
+  height: clamp(14px, 2vh, 26px);
+  border-radius: 50%;
+  border: 3px solid var(--demo);
+  background: transparent;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 180ms cubic-bezier(0.3, 0.9, 0.3, 1.4);
+}
+#app[data-fase="tocar"] .fase-nota { border-color: var(--player); }
+.fase-nota.feita { background: var(--demo); }
+#app[data-fase="tocar"] .fase-nota.feita { background: var(--player); }
+.fase-nota.atual { transform: scale(1.3); }
+#app[data-fase] .fase-nota.erro { background: var(--bad); border-color: var(--bad); transform: scale(1.3); }
+
+/* Prazo da próxima nota (23/11/2026): barra que esvazia na cor do jogador e os
+   segundos restantes. Nos 3 últimos segundos os dois ficam coral. A duração vem
+   em --prazo-ms (renderer.js); corre-a/corre-b reiniciam a barra a cada nota. */
+.fase-prazo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.fase-prazo.hidden { display: none; }
+.fase-prazo-trilho {
+  width: clamp(260px, 32vw, 520px);
+  height: clamp(10px, 1.4vh, 16px);
+  border-radius: 999px;
+  background: var(--navy-2);
+  overflow: hidden;
+}
+.fase-prazo-barra {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--player);
+  transform-origin: 0 50%;
+  transition: background-color 200ms ease;
+}
+.fase-prazo.corre-a .fase-prazo-barra { animation: prazoA var(--prazo-ms, 9000ms) linear forwards; }
+.fase-prazo.corre-b .fase-prazo-barra { animation: prazoB var(--prazo-ms, 9000ms) linear forwards; }
+.fase-prazo.parado .fase-prazo-barra { animation-play-state: paused; }
+@keyframes prazoA { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes prazoB { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.fase-prazo-texto {
+  font-size: clamp(14px, 1.8vh, 22px);
+  font-weight: 600;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+.fase-prazo.urgente .fase-prazo-barra { background: var(--bad); }
+.fase-prazo.urgente .fase-prazo-texto { color: var(--bad); }
+
 /* Primário sobre fundo escuro: amarelo com texto tinta. O botão sobe 2px
    no hover (.2s), como no Design System. */
 .start-btn {
@@ -247,6 +390,8 @@
   /* Sombra chapada, sem desfoque */
   box-shadow: 0 12px 0 var(--cn-marinho);
 }
+/* Um contorno do piano na cor da fase foi testado em 23/11/2026 e retirado no
+   mesmo dia a pedido da equipe. */
 .key {
   position: absolute;
   top: 14px;

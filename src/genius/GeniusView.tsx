@@ -130,6 +130,22 @@ const GENIUS_MARKUP = `
     <section id="stage" class="stage">
       <div id="stage-indicator" class="stage-indicator lv1">Estágio 1 de 3</div>
       <h1 class="genius-title">Genius do Piano</h1>
+      <!-- Faixa de fase (23/11/2026): durante a demonstração e a vez do jogador ela
+           toma o lugar do título, grande e em cor chapada (amarelo = memorizar, cor do
+           jogador = tocar), com uma bolinha por nota. O renderer.js liga e desliga. -->
+      <div id="fase" class="fase hidden" aria-live="assertive">
+        <div class="fase-rotulo">
+          <svg class="fase-icone fase-icone-memorizar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="fase-icone fase-icone-tocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v9M12 5v9M17 5v9"/></svg>
+          <span id="fase-texto"></span>
+        </div>
+        <div id="fase-notas" class="fase-notas" aria-hidden="true"></div>
+        <!-- Prazo da próxima nota: sem tocar até a barra esvaziar, a rodada acaba -->
+        <div id="fase-prazo" class="fase-prazo hidden">
+          <div class="fase-prazo-trilho"><div id="fase-prazo-barra" class="fase-prazo-barra"></div></div>
+          <span id="fase-prazo-texto" class="fase-prazo-texto"></span>
+        </div>
+      </div>
       <div id="message" class="message">Conecte um teclado MIDI compatível com MPK Mini.</div>
       <div id="melody-name" class="melody-name"></div>
       <button id="start-btn" class="start-btn" disabled>Iniciar partida</button>

@@ -7,9 +7,10 @@
 //   - Ritmo: avaliado pela CONSISTÊNCIA da execução, não pelo tempo absoluto.
 //     O jogador pode tocar mais rápido ou mais devagar — desde que mantenha
 //     proporções entre os intervalos. A pontuação 0-100 reflete essa
-//     consistência. Abaixo de 40 = derrota por ritmo inconsistente.
+//     consistência. Só é calculado: desde 23/11/2026 não reprova em nenhum
+//     modo (ver ritmoObrigatorio).
 
-import { playNote, playTick } from './audio.js';
+import { playNote, playTick, playSuaVez } from './audio.js';
 import { flash } from './piano.js';
 import { dlog, midiName } from './debug.js';
 
@@ -23,7 +24,11 @@ export const States = {
   LOSE: 'lose',
 };
 
-const listeners = { state: [] };
+// 'progresso': nota a nota da demonstração e da resposta, para as bolinhas
+// de progresso da faixa de fase (renderer.js).
+// 'cedo': o jogador tocou durante a demonstração (a nota é ignorada).
+// 'prazo': tempo (ms) para a próxima nota antes de "Tempo esgotado", ou null.
+const listeners = { state: [], progresso: [], cedo: [], prazo: [] };
 export function on(event, handler) { listeners[event].push(handler); }
 function emit(event, payload) { for (const h of listeners[event]) h(payload); }
 
@@ -57,13 +62,20 @@ function setState(state, payload) {
   emit('state', { state, payload });
 }
 
+// O prazo de cada nota vai para a tela (evento 'prazo'), para o jogador saber
+// quanto tempo pode ficar parado antes da rodada acabar (23/11/2026).
 function clearWatchdog() {
-  if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+  if (watchdog) {
+    clearTimeout(watchdog);
+    watchdog = null;
+    emit('prazo', { ms: null });
+  }
 }
 
 function armWatchdog(ms) {
   clearWatchdog();
   watchdog = setTimeout(() => finishLose('Tempo esgotado.'), ms);
+  emit('prazo', { ms, primeira: inputIndex === 0 });
 }
 
 function computeOnsets(melody) {
@@ -91,6 +103,7 @@ async function playDemo(melody, gen) {
     if (gen !== generation) return;
     playNote(note.midi, noteMs);
     flash(note.midi, noteMs, 'demo');
+    emit('progresso', { fase: 'demo', feitas: i + 1, total: melody.notes.length });
   }
   const last = melody.notes[melody.notes.length - 1];
   await sleep(last.beats * beatMs);
@@ -119,7 +132,7 @@ export async function startRound(melody, level = 1) {
     if (gen !== generation) return;
   }
 
-  setState(States.DEMO, { melodyName: melody.name, level });
+  setState(States.DEMO, { melodyName: melody.name, level, total: melody.notes.length });
   // Pausa um pouco maior antes da primeira nota — dá tempo do jogador se
   // posicionar mentalmente.
   await sleep(700);
@@ -129,7 +142,9 @@ export async function startRound(melody, level = 1) {
   // Sem gap entre demo e input — a sustentação da última nota já cumpre
   // a função de pausa. Se a gente esperar aqui, notas tocadas pelo jogador
   // nesse intervalo são descartadas e ele "perde" a primeira nota.
-  setState(States.INPUT, { melodyName: melody.name, level });
+  setState(States.INPUT, { melodyName: melody.name, level, total: melody.notes.length });
+  // Sinal sonoro curto de "sua vez" (sem atraso: a entrada já está aberta)
+  playSuaVez();
   armWatchdog(9000);
 }
 
@@ -168,9 +183,11 @@ function rankFor(score) {
   return { label: 'Passou!', stars: 1, sub: 'Você acertou as notas. Foque na regularidade do ritmo.' };
 }
 
-// Ritmo como requisito: só no modo desafio. No fácil, acertar as notas basta
-// (a nota de ritmo continua aparecendo, mas não reprova ninguém).
-let ritmoObrigatorio = true;
+// Ritmo como requisito: era só no modo desafio (abaixo de 40 reprovava).
+// Desde 23/11/2026 o ritmo não reprova em nenhum modo: acertar as notas basta
+// (pedido da equipe após os testes com o público). A chave fica desligada e
+// ninguém a liga; o renderer.js não chama mais setRitmoObrigatorio.
+let ritmoObrigatorio = false;
 export function setRitmoObrigatorio(on) { ritmoObrigatorio = !!on; }
 
 function finishWin() {
@@ -202,6 +219,8 @@ export function setPlayerSound(on) { playerSound = !!on; }
 export function handleNoteOn({ midi, time }) {
   if (currentState !== States.INPUT) {
     dlog('ignored', `noteOn ignorado: estado=${currentState} (nota ${midiName(midi)})`);
+    // Tocou antes da hora: a faixa "Memorize" balança (renderer.js)
+    if (currentState === States.DEMO) emit('cedo', null);
     return;
   }
   const expected = currentMelody.notes[inputIndex];
@@ -227,6 +246,7 @@ export function handleNoteOn({ midi, time }) {
   flash(midi, beatMs * expected.beats * 0.8, 'player');
   inputTimes.push(time);
   inputIndex++;
+  emit('progresso', { fase: 'input', feitas: inputIndex, total: currentMelody.notes.length });
 
   if (inputIndex >= currentMelody.notes.length) {
     return finishWin();
