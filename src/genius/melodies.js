@@ -22,22 +22,22 @@
 //   simpsons .......... final do nível 3 estava C-E-G; correto é C-A-F#-G
 //   smoke-on-the-water  nível 3 terminava em Bb; o riff fecha em Bb-G
 //
-// SUSPEITO, NÃO ALTERADO — não achei fonte legível que confirmasse a
-// correção, e trocar um palpite por outro é pior que registrar a dúvida.
-// Se alguém da equipe tocar de ouvido e confirmar, corrija e apague daqui:
-//   ff-fanfare ... a subida Eb-F-G não bateu com a única fonte que achei
-//                  (que mostra arpejo C-E-G-C). Fanfarra de vitória do FF.
-//   james-bond ... está como arpejo de Mi menor (E-G-B). As fontes descrevem
-//                  o riff como movimento por graus conjuntos numa nota só
-//                  (tipo E-F#-G-F#-E), não arpejo. Provável erro.
-//   ghostbusters . a descida E-D-C-B-A da melodia não foi confirmada; as
-//                  fontes divergem até na tonalidade (Si vs Dó).
-//   pokemon ...... 'name' genérico demais para saber qual tema é (abertura
-//                  do anime? tela-título do Red/Blue?). Verificar e
-//                  renomear antes da feira.
-//   indiana-jones  2ª frase para em A4 porque o Ré que a resolveria cai
-//                  fora do range. É truncamento consciente, não erro.
+// As suspeitas registradas aqui em 19/08 foram resolvidas em 02/12/2026:
+//   ff-fanfare ........ retirada (pouco conhecida no Brasil)
+//   james-bond, ghostbusters, pokemon, indiana-jones ... reescritas (ver o
+//                       comentário de cada entrada)
 // =====================================================================
+//
+// 02/12/2026: "Final Fantasy Victory", "Wii Sports" e "Harry Potter
+// (Hedwig)" retiradas a pedido da equipe. "APT." incluída. São 26 melodias.
+//
+// PENTE-FINO — 02/12/2026 (detalhes em docs/decisoes/genius-layout-decisoes.md)
+// Revisadas contra pianoletternotes.blogspot.com: star-wars, pink-panther,
+// stranger-things, dancing-queen, golden, pop-stars, popipo, in-the-end.
+// smoke-on-the-water ganhou a terceira frase do riff (sem fonte nova).
+// SEM CONFIRMAÇÃO (a partitura achada não deixava ver a melodia; não
+// alteradas — alguém da equipe precisa tocar de ouvido):
+//   hakuna-matata, fate-of-ophelia, perry-ornitorrinco.
 
 export const MELODIES = [
   {
@@ -60,21 +60,32 @@ export const MELODIES = [
     },
   },
   {
+    // Reescrita em 02/12/2026: a versão antiga (arpejo Fá-Lá-Dó subindo) não
+    // era nenhum trecho conhecido. Agora é o começo da abertura do anime, a
+    // parte mais lembrada ("Eu quero ser o melhor, o melhor que já houve" na
+    // versão brasileira), em Fá: Lá-Lá-Lá-Lá-Lá-Sol-Mi-Dó | Dó-Lá-Lá-Sol-Fá-Sol.
+    // Notas e ritmo conferidos em pianoletternotes.blogspot.com (Pokemon Theme).
     id: 'pokemon',
-    name: 'Pokémon',
+    name: 'Pokémon (abertura)',
     bpm: 70,
     versions: {
       1: [
-        { midi: 65, beats: 1 }, { midi: 69, beats: 1 }, { midi: 72, beats: 2 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 1.5 },
       ],
       2: [
-        { midi: 65, beats: 1 }, { midi: 69, beats: 1 }, { midi: 72, beats: 1 },
-        { midi: 65, beats: 1 }, { midi: 64, beats: 1 }, { midi: 62, beats: 2 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 1.5 },
+        { midi: 69, beats: 0.5 }, { midi: 67, beats: 1 },
+        { midi: 64, beats: 0.5 }, { midi: 60, beats: 2 },
       ],
       3: [
-        { midi: 65, beats: 1 }, { midi: 69, beats: 1 }, { midi: 72, beats: 1 },
-        { midi: 65, beats: 1 }, { midi: 64, beats: 1 }, { midi: 62, beats: 1 },
-        { midi: 60, beats: 1 }, { midi: 60, beats: 2 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 1.5 },
+        { midi: 69, beats: 0.5 }, { midi: 67, beats: 1 },
+        { midi: 64, beats: 0.5 }, { midi: 60, beats: 2 },
+        { midi: 60, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 69, beats: 1 },
+        { midi: 67, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 2 },
       ],
     },
   },
@@ -101,68 +112,28 @@ export const MELODIES = [
     },
   },
   {
-    id: 'ff-fanfare',
-    name: 'Final Fantasy Victory',
-    bpm: 58,
-    versions: {
-      1: [
-        { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 60, beats: 1.5 },
-      ],
-      2: [
-        { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 60, beats: 1.5 },
-        { midi: 63, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 2 },
-      ],
-      3: [
-        { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 60, beats: 1.5 },
-        { midi: 63, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 1 },
-        { midi: 67, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 2 },
-      ],
-    },
-  },
-  {
-    id: 'wii-sports',
-    name: 'Wii Sports',
-    bpm: 68,
-    versions: {
-      1: [
-        { midi: 66, beats: 1 }, { midi: 69, beats: 1 }, { midi: 71, beats: 2 },
-      ],
-      2: [
-        { midi: 66, beats: 1 }, { midi: 69, beats: 1 }, { midi: 71, beats: 1 },
-        { midi: 69, beats: 1 }, { midi: 68, beats: 2 },
-      ],
-      3: [
-        { midi: 66, beats: 1 }, { midi: 69, beats: 1 }, { midi: 71, beats: 1 },
-        { midi: 69, beats: 1 }, { midi: 68, beats: 1 }, { midi: 66, beats: 1 },
-        { midi: 69, beats: 2 },
-      ],
-    },
-  },
-  {
+    // Revisada em 02/12/2026: o nível 3 parava no Ré antes do Dó agudo; agora
+    // segue a fanfarra até a segunda descida (G G G C G, F E D C5, G F E D
+    // C5), conferida em pianoletternotes.blogspot.com.
     id: 'star-wars',
     name: 'Star Wars',
     bpm: 72,
     versions: {
       1: [
-        { midi: 55, beats: 1 }, { midi: 55, beats: 1 }, { midi: 55, beats: 1 },
+        { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 },
+        { midi: 60, beats: 2 }, { midi: 67, beats: 2 },
       ],
       2: [
-        { midi: 55, beats: 1 }, { midi: 55, beats: 1 }, { midi: 55, beats: 1 },
-        { midi: 60, beats: 3 },
+        { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 },
+        { midi: 60, beats: 2 }, { midi: 67, beats: 2 }, { midi: 65, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 72, beats: 2 },
       ],
-      // CORRIGIDO 19/08/2026: a 6ª nota era 66 (F#4). O tema é diatônico
-      // em maior — a descida depois da dominante é G-F-E-D com FÁ NATURAL.
-      // Com F# formava um trítono contra a tônica C4, o erro mais audível
-      // que havia no banco. Confirmado em duas fontes independentes
-      // (piano letter notes + tutorial de trompete).
       3: [
-        { midi: 55, beats: 1 }, { midi: 55, beats: 1 }, { midi: 55, beats: 1 },
-        { midi: 60, beats: 3 },
-        { midi: 67, beats: 1 }, { midi: 65, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 62, beats: 2 },
+        { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 },
+        { midi: 60, beats: 2 }, { midi: 67, beats: 2 }, { midi: 65, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 72, beats: 2 },
+        { midi: 67, beats: 1.5 }, { midi: 65, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 72, beats: 2 },
       ],
     },
   },
@@ -211,68 +182,58 @@ export const MELODIES = [
     },
   },
   {
-    id: 'harry-potter',
-    name: 'Harry Potter (Hedwig)',
-    bpm: 62,
-    versions: {
-      1: [
-        { midi: 59, beats: 1 }, { midi: 64, beats: 1.5 }, { midi: 67, beats: 0.5 },
-      ],
-      2: [
-        { midi: 59, beats: 1 }, { midi: 64, beats: 1.5 }, { midi: 67, beats: 0.5 },
-        { midi: 66, beats: 1 }, { midi: 64, beats: 2 },
-      ],
-      3: [
-        { midi: 59, beats: 1 }, { midi: 64, beats: 1.5 }, { midi: 67, beats: 0.5 },
-        { midi: 66, beats: 1 }, { midi: 64, beats: 2 },
-        { midi: 71, beats: 2 }, { midi: 69, beats: 2 },
-      ],
-    },
-  },
-  {
+    // Reescrita em 02/12/2026: a versão antiga parava em E-F-G-C e repetia
+    // a subida, sem a resposta "Ré-Mi-Fá" que faz o tema ser reconhecido.
+    // Agora: as três frases da Marcha dos Caçadores (em Dó: E-F-G-C,
+    // D-E-F, G-A-B-F), transpostas uma quarta abaixo (Sol maior) para que
+    // a terceira frase caiba inteira no teclado (a nota mais aguda vira
+    // Dó5). Ritmo: pontuada + semicolcheia antes de cada nota longa.
     id: 'indiana-jones',
     name: 'Indiana Jones',
     bpm: 66,
     versions: {
       1: [
-        { midi: 64, beats: 0.75 }, { midi: 65, beats: 0.25 },
-        { midi: 67, beats: 2 },
+        { midi: 59, beats: 0.75 }, { midi: 60, beats: 0.25 },
+        { midi: 62, beats: 1 }, { midi: 67, beats: 3 },
       ],
       2: [
-        { midi: 64, beats: 0.75 }, { midi: 65, beats: 0.25 },
-        { midi: 67, beats: 2 },
-        { midi: 72, beats: 3 },
+        { midi: 59, beats: 0.75 }, { midi: 60, beats: 0.25 },
+        { midi: 62, beats: 1 }, { midi: 67, beats: 3 },
+        { midi: 57, beats: 0.75 }, { midi: 59, beats: 0.25 }, { midi: 60, beats: 3 },
       ],
       3: [
-        { midi: 64, beats: 0.75 }, { midi: 65, beats: 0.25 },
-        { midi: 67, beats: 2 },
-        { midi: 72, beats: 3 },
-        { midi: 65, beats: 0.75 }, { midi: 67, beats: 0.25 },
-        { midi: 69, beats: 2 },
+        { midi: 59, beats: 0.75 }, { midi: 60, beats: 0.25 },
+        { midi: 62, beats: 1 }, { midi: 67, beats: 3 },
+        { midi: 57, beats: 0.75 }, { midi: 59, beats: 0.25 }, { midi: 60, beats: 3 },
+        { midi: 62, beats: 0.75 }, { midi: 64, beats: 0.25 },
+        { midi: 66, beats: 1 }, { midi: 72, beats: 3 },
       ],
     },
   },
   {
+    // Revisada em 02/12/2026: faltava o Fá# do "Ré#-Mi, Fá#-Sol". Agora D#-E,
+    // F#-G, D#-E-F#-G-C-B e a resposta E-G-B-A#, conferida em
+    // pianoletternotes.blogspot.com.
     id: 'pink-panther',
     name: 'Pantera Cor-de-Rosa',
     bpm: 62,
     versions: {
       1: [
-        { midi: 63, beats: 0.75 }, { midi: 64, beats: 0.25 },
-        { midi: 67, beats: 2 },
+        { midi: 63, beats: 0.5 }, { midi: 64, beats: 1.5 }, { midi: 66, beats: 0.5 },
+        { midi: 67, beats: 1.5 },
       ],
       2: [
-        { midi: 63, beats: 0.75 }, { midi: 64, beats: 0.25 },
-        { midi: 67, beats: 1 },
-        { midi: 63, beats: 0.75 }, { midi: 64, beats: 0.25 },
-        { midi: 67, beats: 2 },
+        { midi: 63, beats: 0.5 }, { midi: 64, beats: 1.5 }, { midi: 66, beats: 0.5 },
+        { midi: 67, beats: 1.5 }, { midi: 63, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 72, beats: 0.5 },
+        { midi: 71, beats: 2 },
       ],
       3: [
-        { midi: 63, beats: 0.75 }, { midi: 64, beats: 0.25 },
-        { midi: 67, beats: 1 },
-        { midi: 63, beats: 0.75 }, { midi: 64, beats: 0.25 },
-        { midi: 67, beats: 1 },
-        { midi: 72, beats: 1 }, { midi: 71, beats: 2 },
+        { midi: 63, beats: 0.5 }, { midi: 64, beats: 1.5 }, { midi: 66, beats: 0.5 },
+        { midi: 67, beats: 1.5 }, { midi: 63, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 72, beats: 0.5 },
+        { midi: 71, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 71, beats: 0.5 }, { midi: 70, beats: 2 },
       ],
     },
   },
@@ -310,65 +271,82 @@ export const MELODIES = [
     },
   },
   {
+    // Reescrita em 02/12/2026: a versão antiga era um arpejo de Mi menor
+    // (E-G-B), que ninguém reconhecia. Agora é o riff da guitarra, o trecho
+    // mais famoso: Mi-Fá#-Fá#-Fá#-Fá#-Mi-Mi-Mi e a resposta Mi-Sol-Sol-Sol-Sol.
+    // Notas conferidas em pianoletternotes.blogspot.com (James Bond 007 Theme).
     id: 'james-bond',
     name: 'James Bond',
     bpm: 70,
     versions: {
       1: [
-        { midi: 64, beats: 1 }, { midi: 67, beats: 1 }, { midi: 71, beats: 2 },
+        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.25 }, { midi: 66, beats: 0.25 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
       ],
       2: [
-        { midi: 64, beats: 1 }, { midi: 67, beats: 1 }, { midi: 71, beats: 1 },
-        { midi: 67, beats: 1 }, { midi: 64, beats: 2 },
+        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.25 }, { midi: 66, beats: 0.25 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1 },
+        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 1.5 },
       ],
       3: [
-        { midi: 64, beats: 1 }, { midi: 67, beats: 1 }, { midi: 71, beats: 1 },
-        { midi: 67, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 67, beats: 1 }, { midi: 66, beats: 1 }, { midi: 64, beats: 2 },
+        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.25 }, { midi: 66, beats: 0.25 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1 },
+        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 1 },
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.25 }, { midi: 67, beats: 0.25 },
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
       ],
     },
   },
   {
+    // Reescrita em 02/12/2026: a versão antiga (Lá-Si-Lá-Si, Mi-Ré...) não
+    // batia com o tema. Agora é o riff de abertura, em Ré: Ré-Ré-Fá#-Ré-Mi-Dó-Ré,
+    // seguido da resposta Ré-Ré-Ré-Ré-Dó-Mi-Ré. Notas conferidas em
+    // pianoletternotes.blogspot.com (Ghostbusters Theme, mão direita).
     id: 'ghostbusters',
     name: 'Ghostbusters',
     bpm: 64,
     versions: {
       1: [
-        { midi: 57, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 62, beats: 1.5 },
       ],
       2: [
-        { midi: 57, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 64, beats: 1 }, { midi: 62, beats: 1 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 2 },
       ],
       3: [
-        { midi: 57, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 64, beats: 1 }, { midi: 62, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 57, beats: 1.5 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 1.5 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 62, beats: 2 },
       ],
     },
   },
   {
+    // Revisada em 02/12/2026: o arpejo voltava sem repetir o Si do alto.
+    // Agora C-E-G-B, B-G-E-C e a subida de novo, conferido em
+    // pianoletternotes.blogspot.com.
     id: 'stranger-things',
     name: 'Stranger Things',
     bpm: 64,
     versions: {
       1: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 67, beats: 2 },
+        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 67, beats: 1 },
+        { midi: 71, beats: 2 },
       ],
       2: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 67, beats: 1 }, { midi: 71, beats: 1 },
-        { midi: 67, beats: 2 },
+        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 67, beats: 1 },
+        { midi: 71, beats: 2 }, { midi: 71, beats: 1 }, { midi: 67, beats: 1 },
+        { midi: 64, beats: 1 }, { midi: 60, beats: 2 },
       ],
       3: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 67, beats: 1 }, { midi: 71, beats: 1 },
-        { midi: 67, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 60, beats: 2 },
+        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 67, beats: 1 },
+        { midi: 71, beats: 2 }, { midi: 71, beats: 1 }, { midi: 67, beats: 1 },
+        { midi: 64, beats: 1 }, { midi: 60, beats: 1 }, { midi: 64, beats: 1 },
+        { midi: 67, beats: 1 }, { midi: 71, beats: 2 },
       ],
     },
   },
@@ -419,6 +397,8 @@ export const MELODIES = [
     },
   },
   {
+    // Revisada em 02/12/2026: faltava a terceira frase do riff. Agora as
+    // três: G-Bb-C, G-Bb-C#-C, G-Bb-C e o fecho Bb-G.
     id: 'smoke-on-the-water',
     name: 'Smoke on the Water',
     bpm: 68,
@@ -427,22 +407,15 @@ export const MELODIES = [
         { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 60, beats: 2 },
       ],
       2: [
-        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 60, beats: 1 },
-        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 61, beats: 1 },
+        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 60, beats: 1.5 },
+        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 61, beats: 0.5 },
         { midi: 60, beats: 2 },
       ],
-      // CORRIGIDO 19/08/2026: as duas últimas notas estavam invertidas
-      // (55-58, G subindo para Bb) e o nível terminava no Bb, a terça
-      // menor — final sem repouso. O riff tem quatro células:
-      // G-Bb-C | G-Bb-Db-C | G-Bb-C | Bb-G. Aqui a terceira célula (que é
-      // repetição literal da primeira) é omitida para caber no nível, e o
-      // fecho vai direto para a quarta: Bb-G, descendo para a tônica.
-      // Fonte: transcrição em nomes de notas, confere nota a nota; a
-      // Wikipedia confirma "melodia de quatro notas em Sol menor".
       3: [
-        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 60, beats: 1 },
-        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 61, beats: 1 },
-        { midi: 60, beats: 1 }, { midi: 58, beats: 1 }, { midi: 55, beats: 2 },
+        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 60, beats: 1.5 },
+        { midi: 55, beats: 1 }, { midi: 58, beats: 1 }, { midi: 61, beats: 0.5 },
+        { midi: 60, beats: 1.5 }, { midi: 55, beats: 1 }, { midi: 58, beats: 1 },
+        { midi: 60, beats: 1.5 }, { midi: 58, beats: 1 }, { midi: 55, beats: 2 },
       ],
     },
   },
@@ -561,32 +534,27 @@ export const MELODIES = [
   //    mexer nelas não quebra nenhuma regra, porque são o sufixo.
   // ---------------------------------------------------------------------
   {
+    // Revisada em 02/12/2026: refrão "You can dance, you can jive" (C#-B-B-B
+    // duas vezes, e C#-A), conferido em pianoletternotes.blogspot.com e
+    // transposto uma oitava abaixo para caber no teclado.
     id: 'dancing-queen',
     name: 'Dancing Queen',
     bpm: 68,
     versions: {
-      // Nível 1: "You can dance" — 3 notas, 3 beats, 2,6 s.
       1: [
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 2 },
+        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 59, beats: 1.5 },
       ],
-      // Nível 2: + "you can jive", a repetição literal da célula.
-      // A 3ª nota encurta de 2 para 1 beat porque a frase continua.
       2: [
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 1 },
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 2 },
+        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 59, beats: 1.5 }, { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 59, beats: 0.5 }, { midi: 59, beats: 1.5 },
       ],
-      // Nível 3: + a descida A-G#-F# que fecha a frase, pousando em F#
-      // (a 6ª de Lá maior) com 2 beats para dar sensação de encerramento.
       3: [
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 1 },
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 1 },
-        { midi: 57, beats: 0.5 }, { midi: 56, beats: 0.5 },
-        { midi: 54, beats: 2 },
+        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 59, beats: 1.5 }, { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 59, beats: 0.5 }, { midi: 59, beats: 1.5 }, { midi: 61, beats: 1 },
+        { midi: 57, beats: 2 },
       ],
     },
   },
@@ -656,29 +624,51 @@ export const MELODIES = [
   // 6. BPM 64: original ~123; colcheias a 0,47 s, faixa já provada.
   // ---------------------------------------------------------------------
   {
+    // Revisada em 02/12/2026: a versão antiga não tinha fonte e não batia com
+    // o refrão. Agora é o trecho que se repete na música (A-A-B-B-B-A-G-A, o
+    // "up, up, up"), conferido em pianoletternotes.blogspot.com.
     id: 'golden',
     name: 'Golden (HUNTR/X)',
     bpm: 64,
     versions: {
-      // Nível 1: "I'm done hidin'" — o salto E-G-C que abre a linha.
       1: [
-        { midi: 60, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 68, beats: 1 }, { midi: 67, beats: 2 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 71, beats: 1 },
+        { midi: 71, beats: 1.5 }, { midi: 71, beats: 1.5 },
       ],
-      // Nível 2: + "now I'm shi—", parando no pico C5 sustentado.
       2: [
-        { midi: 60, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 68, beats: 1 }, { midi: 67, beats: 1 },
-        { midi: 58, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 72, beats: 2 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 71, beats: 1 },
+        { midi: 71, beats: 1.5 }, { midi: 71, beats: 1 }, { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 1 }, { midi: 69, beats: 2 },
       ],
-      // Nível 3: + o "-nin'" (C5 -> Bb4) que resolve a palavra e fecha
-      // a frase. Acrescenta uma nota só, como 'seven-nation-army'.
       3: [
-        { midi: 60, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 68, beats: 1 }, { midi: 67, beats: 1 },
-        { midi: 58, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 72, beats: 1 }, { midi: 70, beats: 2 },
+        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 71, beats: 1 },
+        { midi: 71, beats: 1.5 }, { midi: 71, beats: 1 }, { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 1 }, { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 71, beats: 1 }, { midi: 71, beats: 1.5 }, { midi: 71, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Incluída em 02/12/2026 (sucesso atual entre crianças e adolescentes). O
+    // refrão "apateu" alterna Ré# e Dó com um ritmo marcante; notas
+    // conferidas em pianoletternotes.blogspot.com (APT. by ROSÉ & Bruno
+    // Mars). Com só duas teclas, quem reconhece é o ouvido, pelo ritmo da
+    // demonstração.
+    id: 'apt',
+    name: 'APT. (ROSÉ e Bruno Mars)',
+    bpm: 70,
+    versions: {
+      1: [
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 1.5 },
+      ],
+      2: [
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 1.5 },
+      ],
+      3: [
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 63, beats: 2 },
       ],
     },
   },
@@ -763,30 +753,27 @@ export const MELODIES = [
   //    colcheias do original a 170 (0,35 s), sem perder o caráter.
   // ---------------------------------------------------------------------
   {
+    // Revisada em 02/12/2026: a terceira nota do refrão é Lá# (estava Lá).
+    // G-G-G-G, F#-F#-F#-F#, A#-A#-A#, conferido em
+    // pianoletternotes.blogspot.com.
     id: 'pop-stars',
     name: 'POP/STARS (K/DA)',
     bpm: 70,
     versions: {
-      // Nível 1: o degrau do G (3 pulsos + sustain).
       1: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 2 },
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 67, beats: 1.5 },
       ],
-      // Nível 2: + o degrau do F#.
       2: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 },
-        { midi: 66, beats: 2 },
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
       ],
-      // Nível 3: o ciclo inteiro, fechando no degrau do A.
       3: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 },
-        { midi: 66, beats: 0.5 },
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 2 },
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 70, beats: 0.5 },
+        { midi: 70, beats: 0.5 }, { midi: 70, beats: 2 },
       ],
     },
   },
@@ -873,30 +860,26 @@ export const MELODIES = [
   //    ciclo, como 'teen-spirit') em vez de repetir a célula inteira.
   // ---------------------------------------------------------------------
   {
+    // Revisada em 02/12/2026: a versão antiga alternava C-G. O refrão é
+    // C-C-C-D-G-D duas vezes, conferido em pianoletternotes.blogspot.com (uma
+    // oitava abaixo).
     id: 'popipo',
     name: 'PoPiPo (Hatsune Miku)',
     bpm: 70,
     versions: {
-      // Nível 1: "po pi po pi—" — o quique C-G-C-G.
       1: [
-        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 55, beats: 2 },
+        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
+        { midi: 62, beats: 1.5 },
       ],
-      // Nível 2: + "po po pi", subindo ao pico G4 sustentado.
       2: [
-        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 67, beats: 2 },
+        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 1.5 },
       ],
-      // Nível 3: + o "po" final da célula (D) e o C do reinício como
-      // fecho de ciclo.
       3: [
-        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 60, beats: 2 },
+        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 1 },
+        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 2 },
       ],
     },
   },
@@ -972,30 +955,27 @@ export const MELODIES = [
   // 5. BPM 66: original ~105.
   // ---------------------------------------------------------------------
   {
+    // Revisada em 02/12/2026: o riff do piano sobe da tônica para a quinta
+    // (D#-A#-A#-F#-F-F-F-F-F#-D#); a versão antiga descia. Conferido em
+    // pianoletternotes.blogspot.com, no tom original.
     id: 'in-the-end',
     name: 'In The End (Linkin Park)',
     bpm: 66,
     versions: {
-      // Nível 1: D longo e a queda A-A-F — o gesto que abre o riff.
       1: [
-        { midi: 62, beats: 1 }, { midi: 57, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 53, beats: 2 },
+        { midi: 51, beats: 1 }, { midi: 58, beats: 1 }, { midi: 58, beats: 1 },
+        { midi: 54, beats: 2 },
       ],
-      // Nível 2: + o E repetido três vezes.
       2: [
-        { midi: 62, beats: 1 }, { midi: 57, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 53, beats: 1 },
-        { midi: 52, beats: 0.5 }, { midi: 52, beats: 0.5 },
-        { midi: 52, beats: 2 },
+        { midi: 51, beats: 1 }, { midi: 58, beats: 1 }, { midi: 58, beats: 1 },
+        { midi: 54, beats: 1 }, { midi: 53, beats: 1 }, { midi: 53, beats: 1 },
+        { midi: 53, beats: 2 },
       ],
-      // Nível 3: + a passagem E-F e o D de retorno do loop.
       3: [
-        { midi: 62, beats: 1 }, { midi: 57, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 53, beats: 1 },
-        { midi: 52, beats: 0.5 }, { midi: 52, beats: 0.5 },
-        { midi: 52, beats: 1 },
-        { midi: 52, beats: 0.5 }, { midi: 53, beats: 0.5 },
-        { midi: 62, beats: 2 },
+        { midi: 51, beats: 1 }, { midi: 58, beats: 1 }, { midi: 58, beats: 1 },
+        { midi: 54, beats: 1 }, { midi: 53, beats: 1 }, { midi: 53, beats: 1 },
+        { midi: 53, beats: 0.5 }, { midi: 53, beats: 0.5 }, { midi: 54, beats: 0.5 },
+        { midi: 51, beats: 2 },
       ],
     },
   },

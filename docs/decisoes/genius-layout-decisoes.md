@@ -29,6 +29,32 @@ Decisões aplicadas no código (pianoplayground/src):
 ## Banco de melodias
 
 - 04/11/2026: "Tubarão" (id jaws) retirada a pedido da equipe. Restam 28 melodias em melodies.js.
+- 02/12/2026, revisão de popularidade para o público do evento (brasileiro, todas as idades):
+  - Retiradas a pedido da equipe: "Final Fantasy Victory" (ff-fanfare), "Wii Sports" (wii-sports) e "Harry Potter (Hedwig)" (harry-potter). Restam 25 melodias.
+  - Reescritas para serem reconhecidas nas primeiras notas (as quatro estavam como "suspeitas" desde a auditoria de 19/08):
+    - James Bond: o arpejo de Mi menor virou o riff da guitarra, Mi-Fá#-Fá#-Fá#-Fá#-Mi-Mi-Mi e a resposta Mi-Sol-Sol-Sol-Sol.
+    - Ghostbusters: o riff de abertura, em Ré, Ré-Ré-Fá#-Ré-Mi-Dó-Ré, com a resposta Ré-Ré-Ré-Ré-Dó-Mi-Ré.
+    - Pokémon, agora "Pokémon (abertura)": o começo da abertura do anime ("Eu quero ser o melhor, o melhor que já houve"), em Fá, Lá-Lá-Lá-Lá-Lá-Sol-Mi-Dó e Dó-Lá-Lá-Sol-Fá-Sol. Antes era um arpejo que não correspondia a nenhum trecho conhecido.
+    - Indiana Jones: as três frases da Marcha dos Caçadores (em Dó, Mi-Fá-Sol-Dó, Ré-Mi-Fá, Sol-Lá-Si-Fá), transpostas para Sol maior para a terceira frase caber no teclado (nota mais aguda Dó5). Antes parava na primeira frase e repetia a subida.
+  - Fonte das notas: páginas de partitura em letras do pianoletternotes.blogspot.com para James Bond, Ghostbusters e Pokémon. A página do Indiana Jones mostrava outro trecho, então a melodia principal da marcha foi escrita sem fonte confirmada; vale alguém da equipe tocar de ouvido.
+  - Efeito no desafio: o estágio 3 dessas quatro ficou com 11 a 14 notas (as outras músicas vão até 10). As bolinhas de progresso cabem numa linha em 1280x720.
+  - Conferido no navegador: Pokémon e Ghostbusters vencidos nos três estágios do desafio tocando as notas escritas. tsc e build sem erros. O som das novas transcrições não foi ouvido (teste sem som).
+- 02/12/2026, pente-fino de reconhecimento e músicas atuais:
+  - Incluída "APT. (ROSÉ e Bruno Mars)" (id apt): o refrão "apateu", Ré# e Dó alternados com o ritmo da música (3, 6 e 9 notas). Fonte: pianoletternotes.blogspot.com. São 26 melodias.
+  - "Dai Dai" (Shakira e Burna Boy) NÃO entrou: não havia partitura gratuita com as notas legíveis (a da Super Simple Piano só carrega por script; as edições com a melodia são pagas). Para incluir, alguém da equipe precisa transcrever de ouvido ou comprar a partitura.
+  - Revisadas contra as partituras em letras do pianoletternotes.blogspot.com:
+    - Star Wars: o nível 3 vai até a segunda descida para o Dó agudo (antes parava no Ré).
+    - Pantera Cor-de-Rosa: faltava o Fá# de "Ré#-Mi, Fá#-Sol"; o nível 3 termina na resposta Mi-Sol-Si-Lá#.
+    - Stranger Things: o arpejo repete o Si do alto antes de descer.
+    - Dancing Queen: o refrão "You can dance, you can jive" (Dó#-Si-Si-Si duas vezes e Dó#-Lá), uma oitava abaixo.
+    - Golden: a versão antiga não batia com a música; agora é o trecho que se repete (Lá-Lá-Si-Si-Si-Lá-Sol-Lá).
+    - POP/STARS: a terceira nota do refrão é Lá# (estava Lá).
+    - PoPiPo: Dó-Dó-Dó-Ré-Sol-Ré duas vezes (antes alternava Dó e Sol).
+    - In The End: o riff sobe da tônica para a quinta (Ré#-Lá#-Lá#-Fá#-Fá...); antes descia. Ficou no tom original.
+  - Smoke on the Water: entrou a terceira frase do riff (Sol-Sib-Dó, Sol-Sib-Réb-Dó, Sol-Sib-Dó, Sib-Sol). Melodia conhecida, sem fonte nova.
+  - Conferidas e mantidas: Mario, Tetris, Marcha Imperial, Piratas, Missão Impossível, Game of Thrones, Simpsons, Seven Nation Army, Smells Like Teen Spirit, e as quatro reescritas antes neste dia.
+  - Sem confirmação, mantidas como estavam: Hakuna Matata, The Fate of Ophelia e Perry. As partituras achadas não deixavam ver qual linha era a melodia. Alguém da equipe precisa tocar de ouvido.
+  - Conferido no navegador: APT. vencida nos três estágios do desafio (3, 6 e 9 bolinhas). Todas as notas dentro do teclado (Dó3 a Dó5). tsc e build sem erros. O som não foi ouvido.
 
 ## Botões do resultado e rodízio (04/11/2026)
 
@@ -124,3 +150,11 @@ Decisões aplicadas no código (pianoplayground/src):
 - Pontuação (0 a 100) e estrelas saíram dos cartões de vitória (entre estágios, fim do fácil e campeão), junto com os rótulos "Maestro!", "Brilhante!" etc. Motivo: acertar as notas já vale para passar, então a nota entre os estágios não fazia sentido para o público. Os elementos #overlay-score e #overlay-stars continuam no markup, sempre ocultos. Novo texto entre estágios: "Você acertou todas as notas. No próximo estágio, a melodia fica mais longa." Em seguida, a pedido da equipe, o ritmo deixou de reprovar também no desafio: nos dois modos, acertar as notas basta (ritmoObrigatorio fica desligado em game.js; o renderer.js não chama mais setRitmoObrigatorio). Com isso a derrota "Ritmo inconsistente demais." e os tomates por ritmo não acontecem mais; continuam a nota errada e o tempo esgotado. Isso substitui a regra "Ritmo como requisito só no DESAFIO" de 04/11/2026.
 - Prazo explícito da falha por inércia: o jogo já encerrava a rodada com "Tempo esgotado" (9 s para a primeira nota; depois, 4 vezes o intervalo da melodia mais 1,5 s, no mínimo 2,5 s), mas não avisava. Agora, na vez do jogador, uma barra na cor dele esvazia até o fim do prazo e o texto mostra os segundos: "8 s para a primeira nota, ou a rodada acaba" / "5 s para a próxima nota, ou a rodada acaba". O prazo recomeça a cada acerto. Nos 3 últimos segundos, barra e texto ficam coral. Evento 'prazo' em game.js (armWatchdog/clearWatchdog), barra por animação CSS com duração em --prazo-ms (alternando corre-a/corre-b para reiniciar também no telão), texto atualizado a cada 200 ms.
 - Conferido no navegador em 1440x900 e 1280x720: título e faixa juntos, cartão de estágio sem pontuação, prazo recomeçando após o acerto, coral nos 3 últimos segundos e derrota por tempo esgotado. tsc e build sem erros. O telão não foi aberto lado a lado.
+
+## Poppins em todo o texto do Genius (02/12/2026)
+
+- Pedido da equipe: todo texto que o jogador vê no Genius em Poppins, como já era o título, as mensagens e os botões.
+- Usavam IBM Plex Mono (pela variável --ui-mono): a pílula do estágio, as letras do teclado sobre as teclas, a etiqueta do cartão ("Modo fácil", "Brinde Nível 1"...), o status da barra do topo e os títulos, valores e rótulos da gaveta.
+- Como foi feito: em :root[data-ui-jogo="genius"] (src/shared/ui/ui.css), --ui-mono passa a valer --ui-font (Poppins). Uma linha troca tudo e vale também no telão, que copia os atributos do <html>. Tipográfico e Gelatina continuam com a Plex Mono.
+- Exceção: o console do observador (.debug-panel) segue monoespaçado, com a fonte escrita direto no CSS, para alinhar as linhas do registro. Ele não aparece para o jogador.
+- Conferido no navegador: com a gaveta aberta, os 72 elementos com texto visíveis no Genius (fora o console) estão em Poppins. tsc e build sem erros.

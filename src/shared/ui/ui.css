@@ -138,6 +138,13 @@
   --ui-pill-hover: var(--cn-marinho);
   --ui-scrim: rgba(0, 32, 54, 0.6);
   --ui-foco: var(--cn-amarelo);
+  /* Tudo o que o jogador vê no Genius em Poppins (02/12/2026, pedido da equipe):
+     pílula do estágio, letras sobre as teclas, etiqueta do cartão, status da
+     barra e gaveta usavam IBM Plex Mono pela variável --ui-mono. Redefinir a
+     variável aqui troca todos de uma vez, também no telão (que copia os
+     atributos do <html>). Tipográfico e Gelatina continuam com a Plex Mono.
+     Só o console do observador (.debug-panel) segue em monoespaçada. */
+  --ui-mono: var(--ui-font);
 }
 
 /* A faixa das mãos fica só no Genius; nos pianos ela some e o palco sobe.
