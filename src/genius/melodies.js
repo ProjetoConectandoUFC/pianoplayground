@@ -1,4 +1,5 @@
-// Banco de melodias icônicas (games, filmes, séries, rock, pop).
+// Banco de melodias icônicas (games, filmes, séries, rock, pop, rap e música
+// brasileira: forró, sertanejo, MPB, bossa nova, funk).
 // 04/11/2026: "Tubarão" (jaws) retirada a pedido da equipe.
 // Cada música tem 3 versões — uma por nível de dificuldade — com a mesma
 // linha melódica em comprimentos crescentes.
@@ -28,6 +29,22 @@
 //                       comentário de cada entrada)
 // =====================================================================
 //
+// 07/12/2026: "Asa Branca", "Gangsta's Paradise", "See You Again", "Girl Like Me"
+// e "Manchild" incluídas (forró, rap e pop atual). Depois, seis brasileiras
+// (Ai Se Eu Te Pego, Cai Cai Balão, Anunciação, Garota de Ipanema, Fico
+// Assim Sem Você, Como É Grande o Meu Amor por Você). São 37.
+// Segunda leva brasileira: 7 de música popular (Evidências, Aquarela, Anna
+// Júlia, Liga pra Mim, O Xote das Meninas, Cheia de Charme, Sua Boca Mente). São 44.
+// Depois do relatório de reconhecimento, retiradas a pedido da equipe: Cai
+// Cai Balão, Anunciação, O Xote das Meninas, Cheia de Charme, Como É Grande
+// o Meu Amor por Você, James Bond, Indiana Jones, Game of Thrones e Tetris.
+// (Comentários antigos de outras entradas ainda citam tetris e
+// indiana-jones como comparação.)
+// Na mesma revisão: Perry trocada por Phineas e Ferb (abertura), Canal Mii
+// incluída, APT., Pokémon, Ghostbusters e Mario reescritas para o trecho que
+// o público canta, e Simpsons corrigida. São 36.
+// 09/12/2026: "Saria's Song" (Zelda: Ocarina of Time) incluída. São 37.
+// As 7 cantigas de roda da mesma leva foram retiradas a pedido da equipe.
 // 02/12/2026: "Final Fantasy Victory", "Wii Sports" e "Harry Potter
 // (Hedwig)" retiradas a pedido da equipe. "APT." incluída. São 26 melodias.
 //
@@ -38,76 +55,98 @@
 // SEM CONFIRMAÇÃO (a partitura achada não deixava ver a melodia; não
 // alteradas — alguém da equipe precisa tocar de ouvido):
 //   hakuna-matata, fate-of-ophelia, perry-ornitorrinco.
+//
+// REVISÃO DE RECONHECIMENTO — 09/12/2026 (detalhes nas decisões do Genius)
+// A equipe aprovou 17 músicas como reconhecíveis e pediu ajuste nas outras.
+// Aprovadas, NÃO MEXER sem pedido: simpsons, star-wars (pode mudar um pouco),
+// imperial-march, pirates (mais ou menos), pink-panther, mission-impossible,
+// smoke-on-the-water, teen-spirit, phineas-e-ferb, in-the-end, asa-branca,
+// ai-se-eu-te-pego, aquarela, anna-julia, liga-pra-mim, mii-channel,
+// sarias-song. Regra nova: vale o trecho mais tocado, refrão OU riff marcante.
+// Reescritas com transcrição nova (fonte em cada entrada): as outras 19.
+// sua-boca-mente ficou como estava: sem transcrição aberta confiável.
+// Andamentos de 72 a 100: alguns passam da faixa 55-80 porque o ritmo
+// corrido é o que identifica (Mario, Ghostbusters, Stranger Things).
 
 export const MELODIES = [
   {
+    // Reescrita em 07/12/2026 a pedido da equipe: a partitura do tema mais
+    // conhecido (Overworld, Koji Kondo), com o ritmo certo. Antes as notas
+    // estavam certas mas todas com 1 tempo; o original é Mi Mi (pausa) Mi
+    // (pausa) Dó Mi (pausa) Sol, Sol grave. As pausas somam à nota anterior.
+    // O nível 3 segue para a frase que todo mundo cantarola logo depois
+    // (Dó Sol Mi / Lá Si Sib Lá), porque a introdução sozinha tem só 7 notas.
+    // Uma oitava abaixo do original (52 a 67).
+    // Fonte: pianoletternotes.blogspot.com (Super Mario Bros Overworld Theme),
+    // alturas conferidas no noobnotes.net.
+    // 09/12/2026: a equipe achou pouco reconhecível. As notas conferem (nova
+    // pesquisa: flutetunes.com e mariowiki.com, Dó maior, mínima = 100, ou
+    // seja, semínima = 200); o que tirava a cara da música era a lentidão, com
+    // a colcheia a 385 ms (o original tem 150 ms). Andamento sobe de 78 para
+    // 100, acima da faixa 55-80 de propósito: o tema depende do ritmo saltado.
     id: 'mario-bros',
     name: 'Super Mario Bros.',
-    bpm: 75,
+    bpm: 100,
     versions: {
       1: [
-        { midi: 64, beats: 1 }, { midi: 64, beats: 1 }, { midi: 64, beats: 2 },
+        { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 1 },
+        { midi: 64, beats: 1 },
+        { midi: 60, beats: 0.5 },
+        { midi: 64, beats: 1.5 },
       ],
       2: [
-        { midi: 64, beats: 1 }, { midi: 64, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 60, beats: 1 }, { midi: 64, beats: 2 },
+        { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 1 },
+        { midi: 64, beats: 1 },
+        { midi: 60, beats: 0.5 },
+        { midi: 64, beats: 1 },
+        { midi: 67, beats: 2 },
+        { midi: 55, beats: 2 },
       ],
       3: [
-        { midi: 64, beats: 1 }, { midi: 64, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 67, beats: 2 }, { midi: 55, beats: 2 },
-      ],
-    },
-  },
-  {
-    // Reescrita em 02/12/2026: a versão antiga (arpejo Fá-Lá-Dó subindo) não
-    // era nenhum trecho conhecido. Agora é o começo da abertura do anime, a
-    // parte mais lembrada ("Eu quero ser o melhor, o melhor que já houve" na
-    // versão brasileira), em Fá: Lá-Lá-Lá-Lá-Lá-Sol-Mi-Dó | Dó-Lá-Lá-Sol-Fá-Sol.
-    // Notas e ritmo conferidos em pianoletternotes.blogspot.com (Pokemon Theme).
-    id: 'pokemon',
-    name: 'Pokémon (abertura)',
-    bpm: 70,
-    versions: {
-      1: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 1.5 },
-      ],
-      2: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 1.5 },
-        { midi: 69, beats: 0.5 }, { midi: 67, beats: 1 },
-        { midi: 64, beats: 0.5 }, { midi: 60, beats: 2 },
-      ],
-      3: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 1.5 },
-        { midi: 69, beats: 0.5 }, { midi: 67, beats: 1 },
-        { midi: 64, beats: 0.5 }, { midi: 60, beats: 2 },
-        { midi: 60, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 69, beats: 1 },
-        { midi: 67, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 2 },
-      ],
-    },
-  },
-  {
-    id: 'tetris',
-    name: 'Tetris (Korobeiniki)',
-    bpm: 60,
-    versions: {
-      1: [
-        { midi: 64, beats: 1 }, { midi: 59, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 62, beats: 2 },
-      ],
-      2: [
-        { midi: 64, beats: 1 }, { midi: 59, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 62, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 1 },
+        { midi: 64, beats: 1 },
+        { midi: 60, beats: 0.5 },
+        { midi: 64, beats: 1 },
+        { midi: 67, beats: 2 },
+        { midi: 55, beats: 2 },
+        { midi: 60, beats: 1.5 },
+        { midi: 55, beats: 1.5 },
+        { midi: 52, beats: 1.5 },
+        { midi: 57, beats: 1 },
+        { midi: 59, beats: 1 },
+        { midi: 58, beats: 0.5 },
         { midi: 57, beats: 2 },
       ],
+    },
+  },
+  {
+    // Reescrita em 09/12/2026: o refrão "Pokémon! Temos que pegar" não foi
+    // reconhecido. Agora é o verso de abertura, "Eu quero ser o melhor, o melhor
+    // que já houve" ("I wanna be the very best, like no one ever was"): o Ré
+    // repetido caindo para Fá é inconfundível. Sol menor, tom do original (53 a 65).
+    // Fontes: noobnotes.net (em Ré menor, transposta) e pianoletternotes
+    // (versões hard e fácil, mesmo desenho). Ritmo estimado pela letra.
+    id: 'pokemon',
+    name: 'Pokémon (abertura)',
+    bpm: 84,
+    versions: {
+      1: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 53, beats: 2 },
+      ],
+      2: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 53, beats: 2 },
+        { midi: 65, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 2 },
+      ],
       3: [
-        { midi: 64, beats: 1 }, { midi: 59, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 62, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 57, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 64, beats: 2 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 53, beats: 2 },
+        { midi: 65, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 },
+        { midi: 58, beats: 0.5 }, { midi: 60, beats: 2 },
       ],
     },
   },
@@ -182,35 +221,6 @@ export const MELODIES = [
     },
   },
   {
-    // Reescrita em 02/12/2026: a versão antiga parava em E-F-G-C e repetia
-    // a subida, sem a resposta "Ré-Mi-Fá" que faz o tema ser reconhecido.
-    // Agora: as três frases da Marcha dos Caçadores (em Dó: E-F-G-C,
-    // D-E-F, G-A-B-F), transpostas uma quarta abaixo (Sol maior) para que
-    // a terceira frase caiba inteira no teclado (a nota mais aguda vira
-    // Dó5). Ritmo: pontuada + semicolcheia antes de cada nota longa.
-    id: 'indiana-jones',
-    name: 'Indiana Jones',
-    bpm: 66,
-    versions: {
-      1: [
-        { midi: 59, beats: 0.75 }, { midi: 60, beats: 0.25 },
-        { midi: 62, beats: 1 }, { midi: 67, beats: 3 },
-      ],
-      2: [
-        { midi: 59, beats: 0.75 }, { midi: 60, beats: 0.25 },
-        { midi: 62, beats: 1 }, { midi: 67, beats: 3 },
-        { midi: 57, beats: 0.75 }, { midi: 59, beats: 0.25 }, { midi: 60, beats: 3 },
-      ],
-      3: [
-        { midi: 59, beats: 0.75 }, { midi: 60, beats: 0.25 },
-        { midi: 62, beats: 1 }, { midi: 67, beats: 3 },
-        { midi: 57, beats: 0.75 }, { midi: 59, beats: 0.25 }, { midi: 60, beats: 3 },
-        { midi: 62, beats: 0.75 }, { midi: 64, beats: 0.25 },
-        { midi: 66, beats: 1 }, { midi: 72, beats: 3 },
-      ],
-    },
-  },
-  {
     // Revisada em 02/12/2026: faltava o Fá# do "Ré#-Mi, Fá#-Sol". Agora D#-E,
     // F#-G, D#-E-F#-G-C-B e a resposta E-G-B-A#, conferida em
     // pianoletternotes.blogspot.com.
@@ -271,128 +281,100 @@ export const MELODIES = [
     },
   },
   {
-    // Reescrita em 02/12/2026: a versão antiga era um arpejo de Mi menor
-    // (E-G-B), que ninguém reconhecia. Agora é o riff da guitarra, o trecho
-    // mais famoso: Mi-Fá#-Fá#-Fá#-Fá#-Mi-Mi-Mi e a resposta Mi-Sol-Sol-Sol-Sol.
-    // Notas conferidas em pianoletternotes.blogspot.com (James Bond 007 Theme).
-    id: 'james-bond',
-    name: 'James Bond',
-    bpm: 70,
-    versions: {
-      1: [
-        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.25 }, { midi: 66, beats: 0.25 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
-      ],
-      2: [
-        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.25 }, { midi: 66, beats: 0.25 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1 },
-        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 1.5 },
-      ],
-      3: [
-        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.25 }, { midi: 66, beats: 0.25 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1 },
-        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 1 },
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.25 }, { midi: 67, beats: 0.25 },
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
-      ],
-    },
-  },
-  {
-    // Reescrita em 02/12/2026: a versão antiga (Lá-Si-Lá-Si, Mi-Ré...) não
-    // batia com o tema. Agora é o riff de abertura, em Ré: Ré-Ré-Fá#-Ré-Mi-Dó-Ré,
-    // seguido da resposta Ré-Ré-Ré-Ré-Dó-Mi-Ré. Notas conferidas em
-    // pianoletternotes.blogspot.com (Ghostbusters Theme, mão direita).
+    // Reescrita em 09/12/2026: o gancho cantado não foi reconhecido (o
+    // "Ghostbusters!" é gritado, sem altura). Agora é o riff do baixo e do
+    // sintetizador que toca a música inteira: Si Si Ré Ré# Fá# Lá Sol#, duas
+    // vezes. Si, tom original, duas oitavas acima do baixo (59 a 69).
+    // Fontes: pianoletternotes.blogspot.com (Ghostbusters theme, hard, em Ré:
+    // d d f F# a c b) e bigbasstabs.com (tablatura do baixo em Si).
     id: 'ghostbusters',
     name: 'Ghostbusters',
-    bpm: 64,
+    bpm: 84,
     versions: {
       1: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 62, beats: 1.5 },
+        { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
+        { midi: 66, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 68, beats: 2 },
       ],
       2: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 64, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 2 },
+        { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
+        { midi: 66, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 68, beats: 1 }, { midi: 59, beats: 0.5 },
+        { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 }, { midi: 66, beats: 2 },
       ],
       3: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 64, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 1.5 },
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 62, beats: 2 },
+        { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
+        { midi: 66, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 68, beats: 1 }, { midi: 59, beats: 0.5 },
+        { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 }, { midi: 66, beats: 0.5 },
+        { midi: 69, beats: 1 }, { midi: 68, beats: 2 },
       ],
     },
   },
   {
-    // Revisada em 02/12/2026: o arpejo voltava sem repetir o Si do alto.
-    // Agora C-E-G-B, B-G-E-C e a subida de novo, conferido em
-    // pianoletternotes.blogspot.com.
+    // Reescrita em 09/12/2026: o arpejo voltava sem passar pelo Dó agudo e em
+    // semínimas. O tema é Dó Mi Sol Si Dó Si Sol Mi em notas iguais e corridas;
+    // na troca de acorde o Dó grave vira Si (Si Mi Sol Si Dó Si Sol Mi). Não há
+    // melodia por cima: o arpejo é a melodia. Mi menor (59 a 72).
+    // Fontes: pianote.com (troca do baixo) e splice.com (Mi menor, 84 BPM).
     id: 'stranger-things',
     name: 'Stranger Things',
-    bpm: 64,
+    bpm: 84,
     versions: {
       1: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 67, beats: 1 },
-        { midi: 71, beats: 2 },
+        { midi: 60, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 71, beats: 0.5 },
+        { midi: 72, beats: 0.5 }, { midi: 71, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 2 },
       ],
       2: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 67, beats: 1 },
-        { midi: 71, beats: 2 }, { midi: 71, beats: 1 }, { midi: 67, beats: 1 },
-        { midi: 64, beats: 1 }, { midi: 60, beats: 2 },
+        { midi: 60, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 71, beats: 0.5 },
+        { midi: 72, beats: 0.5 }, { midi: 71, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 59, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 71, beats: 2 },
       ],
       3: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 67, beats: 1 },
-        { midi: 71, beats: 2 }, { midi: 71, beats: 1 }, { midi: 67, beats: 1 },
-        { midi: 64, beats: 1 }, { midi: 60, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 67, beats: 1 }, { midi: 71, beats: 2 },
+        { midi: 60, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 71, beats: 0.5 },
+        { midi: 72, beats: 0.5 }, { midi: 71, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 59, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 71, beats: 0.5 },
+        { midi: 72, beats: 0.5 }, { midi: 71, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 2 },
       ],
     },
   },
   {
-    id: 'game-of-thrones',
-    name: 'Game of Thrones',
-    bpm: 70,
-    versions: {
-      1: [
-        { midi: 55, beats: 1 }, { midi: 60, beats: 1 }, { midi: 63, beats: 2 },
-      ],
-      2: [
-        { midi: 55, beats: 1 }, { midi: 60, beats: 1 },
-        { midi: 63, beats: 1 }, { midi: 65, beats: 1 },
-        { midi: 63, beats: 2 },
-      ],
-      3: [
-        { midi: 55, beats: 1 }, { midi: 60, beats: 1 },
-        { midi: 63, beats: 1 }, { midi: 65, beats: 1 },
-        { midi: 55, beats: 1 }, { midi: 60, beats: 1 },
-        { midi: 63, beats: 1 }, { midi: 65, beats: 1 },
-      ],
-    },
-  },
-  {
+    // Conferida em 07/12/2026: a versão antiga errava a partir da 8ª nota
+    // (Lá, Fá# e Sol uma oitava acima, e tudo em semínimas). O correto, em
+    // Dó lídio: Dó Mi Fá# Lá Sol, Mi Dó Lá, Fá# Fá# Fá# Sol, com o ritmo
+    // pontuado da abertura (54 a 69).
+    // Fonte: pianoletternotes.blogspot.com (The Simpsons Theme, hard version).
     id: 'simpsons',
     name: 'Os Simpsons',
     bpm: 72,
     versions: {
       1: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 66, beats: 1 },
-        { midi: 69, beats: 2 },
+        { midi: 60, beats: 1.5 },
+        { midi: 64, beats: 1 },
+        { midi: 66, beats: 1 },
+        { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 1.5 },
       ],
       2: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 66, beats: 1 },
-        { midi: 69, beats: 1 }, { midi: 67, beats: 1 }, { midi: 64, beats: 2 },
+        { midi: 60, beats: 1.5 },
+        { midi: 64, beats: 1 },
+        { midi: 66, beats: 1 },
+        { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 1.5 },
+        { midi: 64, beats: 1 },
+        { midi: 60, beats: 1 },
+        { midi: 57, beats: 2 },
       ],
-      // CORRIGIDO 19/08/2026: as duas últimas notas eram 64-67 (E-G), que
-      // não existem no tema. A frase de Danny Elfman, em Dó lídio, é
-      // C-E-F#-A-G-E-C-A-F#-G. Repus o A-F# antes do G final.
-      // Fontes: tonalidade C lídio no Hooktheory + tab em nomes de notas.
       3: [
-        { midi: 60, beats: 1 }, { midi: 64, beats: 1 }, { midi: 66, beats: 1 },
-        { midi: 69, beats: 1 }, { midi: 67, beats: 1 }, { midi: 64, beats: 1 },
-        { midi: 60, beats: 1 }, { midi: 69, beats: 1 }, { midi: 66, beats: 1 },
-        { midi: 67, beats: 2 },
+        { midi: 60, beats: 1.5 },
+        { midi: 64, beats: 1 },
+        { midi: 66, beats: 1 },
+        { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 1.5 },
+        { midi: 64, beats: 1 },
+        { midi: 60, beats: 1 },
+        { midi: 57, beats: 0.5 },
+        { midi: 54, beats: 0.5 },
+        { midi: 54, beats: 0.5 },
+        { midi: 54, beats: 0.5 },
+        { midi: 55, beats: 3 },
       ],
     },
   },
@@ -420,22 +402,30 @@ export const MELODIES = [
     },
   },
   {
+    // Revisada em 09/12/2026: as notas estavam certas, o ritmo não. O riff é
+    // Mi (longo) Mi Sol Mi Ré Dó Si, com o Mi do começo pontuado e o Sol e o Mi
+    // seguintes também; o nível 3 traz a segunda metade (Ré Dó Si no fim).
+    // Mi menor, uma oitava acima da escrita (59 a 67) para caber no teclado.
+    // Fontes: pianoletternotes.blogspot.com (em Sol, durações 6-2-3-3-2-8-8
+    // semicolcheias) e musicnotes.com (Mi menor, 122 BPM).
     id: 'seven-nation-army',
     name: 'Seven Nation Army',
-    bpm: 70,
+    bpm: 80,
     versions: {
       1: [
-        { midi: 64, beats: 1 }, { midi: 64, beats: 0.75 }, { midi: 67, beats: 0.25 },
-        { midi: 64, beats: 2 },
+        { midi: 64, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.75 }, { midi: 64, beats: 0.75 },
+        { midi: 62, beats: 0.5 }, { midi: 60, beats: 2 }, { midi: 59, beats: 2 },
       ],
       2: [
-        { midi: 64, beats: 1 }, { midi: 64, beats: 0.75 }, { midi: 67, beats: 0.25 },
-        { midi: 64, beats: 1 }, { midi: 62, beats: 1 }, { midi: 60, beats: 2 },
+        { midi: 64, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.75 }, { midi: 64, beats: 0.75 },
+        { midi: 62, beats: 0.5 }, { midi: 60, beats: 2 }, { midi: 59, beats: 2 }, { midi: 64, beats: 1.5 },
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.75 }, { midi: 64, beats: 0.75 }, { midi: 62, beats: 2 },
       ],
       3: [
-        { midi: 64, beats: 1 }, { midi: 64, beats: 0.75 }, { midi: 67, beats: 0.25 },
-        { midi: 64, beats: 1 }, { midi: 62, beats: 1 }, { midi: 60, beats: 1 },
-        { midi: 59, beats: 2 },
+        { midi: 64, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.75 }, { midi: 64, beats: 0.75 },
+        { midi: 62, beats: 0.5 }, { midi: 60, beats: 2 }, { midi: 59, beats: 2 }, { midi: 64, beats: 1.5 },
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.75 }, { midi: 64, beats: 0.75 }, { midi: 62, beats: 0.5 },
+        { midi: 60, beats: 0.75 }, { midi: 62, beats: 0.75 }, { midi: 60, beats: 0.5 }, { midi: 59, beats: 2 },
       ],
     },
   },
@@ -501,60 +491,30 @@ export const MELODIES = [
       ],
     },
   },
-  // ---------------------------------------------------------------------
-  // NOVA ENTRADA — pop, adicionada em 19/08/2026
-  // Primeira música construída já pelo processo padronizado:
-  // molde de melody-template.js -> regras do GUIA-melodias.md ->
-  // node validate-melodies.mjs melodies.js --stats
-  //
-  // 1. TRECHO ESCOLHIDO: a abertura do refrão, "You can dance, you can
-  //    jive". É onde a música vira reconhecível para quem não é fã, e a
-  //    frase é literalmente repetida na canção — o que casa com a regra de
-  //    prefixo do banco: o nível 2 é a mesma célula do nível 1 outra vez.
-  //
-  // 2. TONALIDADE E TRANSPOSIÇÃO: original em Lá maior. Nessa altura o
-  //    refrão começa em C#5 = MIDI 73, um semitom acima do teto do teclado
-  //    visível (72). Desci a melodia INTEIRA uma oitava (-12), conforme a
-  //    regra R1 — nunca mexer numa nota só:
-  //      C#4 = 61 | B3 = 59 | A3 = 57 | G#3 = 56 | F#3 = 54
-  //
-  // 3. BPM 68: o original roda a ~100 BPM, fora da faixa 55-80 do projeto.
-  //    68 mantém as colcheias em 0,44 s por nota — mesma ordem de grandeza
-  //    de 'tetris' (0,50 s) e 'ghostbusters' (0,47 s), ou seja, já provado
-  //    como tocável pelo público da feira.
-  //
-  // 4. RITMO: "You can" são duas colcheias e "dance" é a nota sustentada.
-  //    Daí o padrão 0.5 / 0.5 / longa que se repete a cada célula.
-  //
-  // 5. ATENÇÃO NA REVISÃO — o rabo do nível 3 (A-G#-F#, o "having the time
-  //    of your life") é a parte menos verificada da transcrição: veio de
-  //    uma única fonte e eu simplifiquei para uma descida por graus
-  //    conjuntos. Os níveis 1 e 2 estão sólidos. Antes da feira, ouça o
-  //    nível 3 no jogo e ajuste as três últimas notas se soar estranho —
-  //    mexer nelas não quebra nenhuma regra, porque são o sufixo.
-  // ---------------------------------------------------------------------
   {
-    // Revisada em 02/12/2026: refrão "You can dance, you can jive" (C#-B-B-B
-    // duas vezes, e C#-A), conferido em pianoletternotes.blogspot.com e
-    // transposto uma oitava abaixo para caber no teclado.
+    // Reescrita em 09/12/2026: "You can dance, you can jive" não foi reconhecido.
+    // Agora é o refrão com o título, "Dancing queen, young and sweet, only
+    // seventeen", com a síncopa original (3+3+2 semicolcheias). Lá maior, tom
+    // original (64 a 71). Fontes: noobnotes.net e pianoletternotes, nota por nota
+    // iguais; oitava pela extensão do refrão no Hooktheory.
     id: 'dancing-queen',
     name: 'Dancing Queen',
-    bpm: 68,
+    bpm: 76,
     versions: {
       1: [
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 1.5 },
+        { midi: 64, beats: 0.75 }, { midi: 66, beats: 0.75 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.75 },
+        { midi: 69, beats: 0.75 }, { midi: 69, beats: 2 },
       ],
       2: [
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 1.5 }, { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 0.5 }, { midi: 59, beats: 1.5 },
+        { midi: 64, beats: 0.75 }, { midi: 66, beats: 0.75 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.75 },
+        { midi: 69, beats: 0.75 }, { midi: 69, beats: 2.5 }, { midi: 68, beats: 0.75 }, { midi: 69, beats: 0.75 },
+        { midi: 69, beats: 2 },
       ],
       3: [
-        { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 1.5 }, { midi: 61, beats: 0.5 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 0.5 }, { midi: 59, beats: 1.5 }, { midi: 61, beats: 1 },
-        { midi: 57, beats: 2 },
+        { midi: 64, beats: 0.75 }, { midi: 66, beats: 0.75 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.75 },
+        { midi: 69, beats: 0.75 }, { midi: 69, beats: 2.5 }, { midi: 68, beats: 0.75 }, { midi: 69, beats: 0.75 },
+        { midi: 69, beats: 1 }, { midi: 71, beats: 1 }, { midi: 69, beats: 0.5 }, { midi: 68, beats: 0.75 },
+        { midi: 69, beats: 0.75 }, { midi: 69, beats: 2 },
       ],
     },
   },
@@ -580,6 +540,8 @@ export const MELODIES = [
   // entrada, com os MIDIs do material removido anotados para o caso de
   // o padrão mudar um dia). Nenhuma música precisou ser removida.
   //
+  // (09/12/2026: golden, fate-of-ophelia, pop-stars e popipo foram reescritas
+  // pela revisão de reconhecimento; os suspeitos abaixo são das versões antigas.)
   // SUSPEITOS DESTE LOTE (mesma lógica da revisão de 19/08 — dúvida
   // registrada é melhor que palpite silencioso):
   //   golden ......... as OITAVAS da 2ª célula ("now I'm shinin'") são
@@ -593,187 +555,112 @@ export const MELODIES = [
   //                    sem nota de repouso no trecho; truncamento
   //                    consciente, como em 'indiana-jones'.
   // =====================================================================
-  // ---------------------------------------------------------------------
-  // Golden — HUNTR/X (KPop Demon Hunters, 2025)
-  //
-  // 1. TRECHO: o pré-refrão "I'm done hidin', now I'm shinin', like I'm
-  //    born to be" — a linha mais cantada da música, com estrutura
-  //    natural de 3 células que casa perfeitamente com os 3 níveis.
-  //
-  // 2. FONTES: letter notes (Mint Music) + notas com oitava
-  //    ("E* G* C** B*" = E4 G4 C5 B4, pianokeyboardnotes) + Hooktheory
-  //    (Sol maior, ~123 BPM; pré-refrão entre D4 e E5). Duas fontes
-  //    independentes concordam nas letras: E G C B | D G E D | F# A D C B.
-  //
-  // 3. OITAVAS DA 2ª CÉLULA — SUSPEITO: as fontes não marcam oitava em
-  //    "now I'm shinin'". Adotei D4 G4 E5 D5 (usa exatamente os dois
-  //    extremos D4-E5 que o Hooktheory registra para o pré-refrão).
-  //    A alternativa seria D5 G4 E4 D4. Se soar estranho, é aqui.
-  //
-  // 4. TRANSPOSIÇÃO: em Sol maior o topo é E5 = 76, acima do teto 72.
-  //    Desci a melodia INTEIRA -4 semitons (regra R1) — fica em Mi♭
-  //    maior, e o topo vira C5 = 72, exatamente no teto:
-  //      C4=60 Eb4=63 Ab4=68 G4=67 | Bb3=58 Eb4=63 C5=72 Bb4=70
-  //
-  // 5. CORTE (revisão 27/08): a 3ª célula, "like I'm born to be",
-  //    ficou DE FORA — com ela o nível 3 ia a 13 notas, muito acima do
-  //    teto de 10 do padrão. O nível 3 fecha a frase em "shinin'"
-  //    (C5 -> Bb4). Se o padrão de comprimento mudar um dia, os MIDIs
-  //    da célula cortada são: 62 65 70 68 67 (0.5/0.5/1/1/2).
-  //
-  // 6. BPM 64: original ~123; colcheias a 0,47 s, faixa já provada.
-  // ---------------------------------------------------------------------
   {
-    // Revisada em 02/12/2026: a versão antiga não tinha fonte e não batia com
-    // o refrão. Agora é o trecho que se repete na música (A-A-B-B-B-A-G-A, o
-    // "up, up, up"), conferido em pianoletternotes.blogspot.com.
+    // Reescrita em 09/12/2026: o trecho anterior (Lá Lá Si Si Si) era o riff
+    // instrumental, não o refrão. Agora é o refrão: "We're goin' up, up, up, it's
+    // our moment" e "Gonna be, gonna be golden", com as tercinas do "gonna be".
+    // Sol maior no original; baixada 5 semitons para Ré, para o Mi agudo caber
+    // (66 a 71). Fonte: pianoletternotes.blogspot.com (Golden, 2025), tom e
+    // andamento no Hooktheory. Fonte única de notas; sílabas pela contagem.
     id: 'golden',
     name: 'Golden (HUNTR/X)',
-    bpm: 64,
+    bpm: 76,
     versions: {
       1: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 71, beats: 1 },
-        { midi: 71, beats: 1.5 }, { midi: 71, beats: 1.5 },
+        { midi: 66, beats: 2 / 3 }, { midi: 66, beats: 2 / 3 }, { midi: 71, beats: 2 / 3 }, { midi: 71, beats: 1 },
+        { midi: 71, beats: 1 }, { midi: 71, beats: 2 },
       ],
       2: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 71, beats: 1 },
-        { midi: 71, beats: 1.5 }, { midi: 71, beats: 1 }, { midi: 69, beats: 0.5 },
-        { midi: 67, beats: 1 }, { midi: 69, beats: 2 },
+        { midi: 66, beats: 2 / 3 }, { midi: 66, beats: 2 / 3 }, { midi: 71, beats: 2 / 3 }, { midi: 71, beats: 1 },
+        { midi: 71, beats: 1 }, { midi: 71, beats: 2 / 3 }, { midi: 66, beats: 1 / 3 }, { midi: 66, beats: 2 / 3 },
+        { midi: 69, beats: 1 / 3 }, { midi: 69, beats: 2 },
       ],
       3: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 71, beats: 1 },
-        { midi: 71, beats: 1.5 }, { midi: 71, beats: 1 }, { midi: 69, beats: 0.5 },
-        { midi: 67, beats: 1 }, { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 71, beats: 1 }, { midi: 71, beats: 1.5 }, { midi: 71, beats: 2 },
+        { midi: 66, beats: 2 / 3 }, { midi: 66, beats: 2 / 3 }, { midi: 71, beats: 2 / 3 }, { midi: 71, beats: 1 },
+        { midi: 71, beats: 1 }, { midi: 71, beats: 2 / 3 }, { midi: 66, beats: 1 / 3 }, { midi: 66, beats: 2 / 3 },
+        { midi: 69, beats: 1 / 3 }, { midi: 69, beats: 1.5 }, { midi: 69, beats: 1 / 3 }, { midi: 69, beats: 1 / 3 },
+        { midi: 69, beats: 1 / 3 }, { midi: 69, beats: 1 / 3 }, { midi: 67, beats: 1 / 3 }, { midi: 67, beats: 1 / 3 },
+        { midi: 67, beats: 2 / 3 }, { midi: 66, beats: 2 },
       ],
     },
   },
   {
-    // Incluída em 02/12/2026 (sucesso atual entre crianças e adolescentes). O
-    // refrão "apateu" alterna Ré# e Dó com um ritmo marcante; notas
-    // conferidas em pianoletternotes.blogspot.com (APT. by ROSÉ & Bruno
-    // Mars). Com só duas teclas, quem reconhece é o ouvido, pelo ritmo da
-    // demonstração.
+    // Reescrita em 09/12/2026: "Don't you want me" não foi reconhecido. Agora é o
+    // canto "a-pa-teu, a-pa-teu", que o público conhece: Mib Mib Dó, quatro vezes.
+    // Dó menor, tom original (60 a 63). CONFIANÇA BAIXA: no pianoletternotes este
+    // desenho pode ser a segunda voz; o Hooktheory dá o refrão quase todo em Dó,
+    // que no piano viraria uma nota só. Conferir de ouvido.
     id: 'apt',
     name: 'APT. (ROSÉ e Bruno Mars)',
-    bpm: 70,
+    bpm: 80,
     versions: {
       1: [
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 1.5 },
+        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 2 },
       ],
       2: [
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 1.5 },
+        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 },
+        { midi: 60, beats: 2 },
       ],
       3: [
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 63, beats: 2 },
+        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
+        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 },
+        { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 2 },
       ],
     },
   },
-  // ---------------------------------------------------------------------
-  // The Fate of Ophelia — Taylor Swift (The Life of a Showgirl, 2025)
-  //
-  // 1. TRECHO (revisado 27/08): "saved my heart from the fate of
-  //    Ophelia" — a metade do refrão que carrega o TÍTULO. A 1ª versão
-  //    do lote começava em "dug me out of my grave and" (Bb4 pulsando
-  //    6x e caindo no A), mas o refrão inteiro precisa de 18-19 notas,
-  //    o dobro do teto do padrão. Cortei a primeira metade; MIDIs do
-  //    material removido: 70 70 70 70 70 70 69 (0.5 cada, último 2).
-  //
-  // 2. FONTES: Hooktheory (refrão em FÁ MAIOR, ~124 BPM, melodia entre
-  //    C4 e C5 — caso raro: cabe INTEIRA no range sem transposição) +
-  //    notas com oitava do pianokeyboardnotes (A4 repetido com pico
-  //    rápido em C5, fecho descendo C5-F4-E4).
-  //
-  // 3. FUSÃO DE UMA SÍLABA: "...the fate of O-phe-li-a" tem uma nota
-  //    por sílaba; para caber em 10, "of" e "O" (dois A4 seguidos)
-  //    viraram UM A4 de 1 beat. É o único retoque rítmico.
-  //
-  // 4. SUSPEITO: o fecho "li-a" (F4-E4) veio de fonte única; o resto
-  //    (A repetido -> pico C5) confere com o range do Hooktheory.
-  //
-  // 5. BPM 64: original ~124; colcheias a 0,47 s.
-  // ---------------------------------------------------------------------
   {
+    // Reescrita em 09/12/2026: o refrão fica quase todo numa nota só (Sib e Lá
+    // repetidos) e não foi reconhecido. Agora é o gancho do verso de abertura, "I
+    // heard you calling on the megaphone / You wanna see me all alone", 10 e 8
+    // notas para 10 e 8 sílabas. Sol dórico no original, baixada 2 semitons (65
+    // a 72). Fonte: pianoletternotes.blogspot.com (2025), modo e andamento no
+    // Hooktheory. Ressalva: o primeiro Dó pode ser o fim da introdução, não o "I".
     id: 'fate-of-ophelia',
     name: 'The Fate of Ophelia',
-    bpm: 64,
+    bpm: 76,
     versions: {
-      // Nível 1: "saved my heart from" — o pulso em A4, marca do refrão.
       1: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 2 },
+        { midi: 72, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 70, beats: 1 },
+        { midi: 68, beats: 2 },
       ],
-      // Nível 2: + "the fate of" — o pico rápido em C5 ("the", conforme
-      // a fonte) voltando ao A.
       2: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 72, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 2 },
+        { midi: 72, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 70, beats: 1 },
+        { midi: 68, beats: 2 }, { midi: 65, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 68, beats: 0.5 },
+        { midi: 70, beats: 0.5 }, { midi: 68, beats: 2 },
       ],
-      // Nível 3: + "O-phe-li-a" ("of O" fundidos no A anterior), o
-      // título caindo em E4 sobre o acorde de Dó (fonte única para o
-      // F-E final — ver SUSPEITOS).
       3: [
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 72, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 69, beats: 1 },
-        { midi: 72, beats: 1 }, { midi: 65, beats: 1 },
-        { midi: 64, beats: 2 },
+        { midi: 72, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 70, beats: 1 },
+        { midi: 68, beats: 2 }, { midi: 65, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 68, beats: 0.5 },
+        { midi: 70, beats: 0.5 }, { midi: 68, beats: 1.5 }, { midi: 65, beats: 0.5 }, { midi: 65, beats: 0.5 },
+        { midi: 65, beats: 0.5 }, { midi: 70, beats: 1 }, { midi: 68, beats: 1 }, { midi: 67, beats: 1.5 },
+        { midi: 65, beats: 0.5 }, { midi: 68, beats: 2 },
       ],
     },
   },
-  // ---------------------------------------------------------------------
-  // POP/STARS — K/DA (League of Legends, 2018)
-  //
-  // 1. TRECHO: o riff de abertura — o sintetizador pulsante sobre pedal
-  //    de Ré, antes de "You know who it is". É a assinatura sonora da
-  //    faixa e só usa nota repetida em três alturas: dos trechos mais
-  //    fáceis de memorizar do banco.
-  //
-  // 2. FONTE: letter notes (pianoletternotes): g-g-g-g F#-F#-F#-F#
-  //    A-A-A na oitava 5, com baixo d-a. Hooktheory dá ~170 BPM no
-  //    original (o refrão de lá está anotado em Ré menor; o riff usa o
-  //    F#, então o modo do trecho é ambíguo de propósito — mantive as
-  //    notas da fonte, sem "corrigir" nada).
-  //
-  // 3. TRANSPOSIÇÃO: -12 (regra R1): G4=67, F#4=66, A4=69.
-  //
-  // 4. COMPRESSÃO DOS PULSOS (revisão 27/08): na fonte cada degrau
-  //    pulsa 4x (G) / 4x (F#) / 3x (A) = 11 notas, acima do teto de 10.
-  //    Aqui cada degrau pulsa 3x e o 4º pulso vira o SUSTAIN da última
-  //    nota do degrau (0.5+0.5+2 beats ocupam o mesmo tempo dos 4
-  //    pulsos). O desenho G->F#->A e o tempo total ficam idênticos.
-  //
-  // 5. BPM 70: os pulsos de colcheia ficam a 0,43 s — próximos das
-  //    colcheias do original a 170 (0,35 s), sem perder o caráter.
-  // ---------------------------------------------------------------------
   {
-    // Revisada em 02/12/2026: a terceira nota do refrão é Lá# (estava Lá).
-    // G-G-G-G, F#-F#-F#-F#, A#-A#-A#, conferido em
-    // pianoletternotes.blogspot.com.
+    // Reescrita em 09/12/2026: o riff de sintetizador (Sol, Fá#, Lá# repetidos)
+    // não foi reconhecido. Agora é o refrão cantado, "So keep your eyes on me
+    // now" (7 notas, 7 sílabas) e a linha em coreano que vem depois. Ré menor,
+    // uma oitava abaixo da fonte (60 a 69). Fontes: duas transcrições do
+    // pianoletternotes (2018 e 2022), iguais; tom e andamento no Hooktheory.
     id: 'pop-stars',
     name: 'POP/STARS (K/DA)',
-    bpm: 70,
+    bpm: 80,
     versions: {
       1: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 67, beats: 1.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 69, beats: 2 },
       ],
       2: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 69, beats: 1 },
+        { midi: 67, beats: 1 }, { midi: 66, beats: 1 }, { midi: 62, beats: 2 },
       ],
       3: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 70, beats: 0.5 },
-        { midi: 70, beats: 0.5 }, { midi: 70, beats: 2 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 69, beats: 1 },
+        { midi: 67, beats: 1 }, { midi: 66, beats: 1 }, { midi: 62, beats: 2 }, { midi: 60, beats: 0.5 },
+        { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 64, beats: 2 },
       ],
     },
   },
@@ -810,125 +697,105 @@ export const MELODIES = [
   //    reconhecido; 72 é o teto confortável da faixa do projeto.
   // ---------------------------------------------------------------------
   {
-    id: 'perry-ornitorrinco',
-    name: 'Perry, o Ornitorrinco',
-    bpm: 72,
+    // Entrou em 07/12/2026 no lugar de "Perry, o Ornitorrinco", a pedido da
+    // equipe: a abertura cantada, que o público lembra. Na dublagem, "São
+    // três meses de férias passam depressa"; no original, "There's a hundred
+    // and four days of summer vacation" (13 notas para 13 sílabas). A dublagem
+    // mantém a base, então a melodia é a mesma; o encaixe das sílabas em
+    // português não foi conferido de ouvido. As primeiras notas são repetidas
+    // (Ré Ré Si Si Si Si): quem identifica é o ritmo corrido da frase.
+    // Sol maior, meio tom abaixo do original (62 a 71).
+    // Fonte: pianoletternotes.blogspot.com (Phineas and Ferb Theme Song).
+    id: 'phineas-e-ferb',
+    name: 'Phineas e Ferb (abertura)',
+    bpm: 78,
     versions: {
-      // Nível 1: o baixo "dun dun dun dun—" (G-G-A-G).
       1: [
-        { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 55, beats: 2 },
+        { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 1.5 },
       ],
-      // Nível 2: + o Bb que colore o riff e a virada C-G.
       2: [
-        { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 58, beats: 1 }, { midi: 60, beats: 0.5 },
-        { midi: 55, beats: 2 },
+        { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 1 },
+        { midi: 69, beats: 1 },
+        { midi: 67, beats: 2 },
       ],
-      // Nível 3: + a resposta dos metais ("dooby dooby doo"), subindo
-      // D-F-G e fechando na tônica aguda.
       3: [
-        { midi: 55, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 57, beats: 0.5 }, { midi: 55, beats: 0.5 },
-        { midi: 58, beats: 1 }, { midi: 60, beats: 0.5 },
-        { midi: 55, beats: 1 },
-        { midi: 62, beats: 0.5 }, { midi: 65, beats: 0.5 },
+        { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 0.5 },
+        { midi: 71, beats: 1 },
+        { midi: 69, beats: 1 },
+        { midi: 67, beats: 0.5 },
+        { midi: 69, beats: 0.5 },
+        { midi: 69, beats: 0.5 },
+        { midi: 69, beats: 0.5 },
+        { midi: 69, beats: 1 },
         { midi: 67, beats: 2 },
       ],
     },
   },
-  // ---------------------------------------------------------------------
-  // PoPiPo — Hatsune Miku (Lamaze-P, 2008)
-  //
-  // 1. TRECHO: o refrão "po pi po pi po po pi po" (a do suco de vegetais).
-  //
-  // 2. FONTE ÚNICA — SUSPEITO: letter notes (pianoletternotes). O padrão
-  //    decodificado — C5-G4-C5-G4-C5-D5-G5-D5, oito pulsos iguais —
-  //    bate SÍLABA A SÍLABA com "po pi po pi po po pi po", o que dá
-  //    confiança na leitura; mas ninguém da equipe conferiu de ouvido, e
-  //    o BPM do original não foi confirmado em fonte nenhuma (a faixa é
-  //    bem rápida, na casa dos 150+).
-  //
-  // 3. TRANSPOSIÇÃO: -12 (regra R1): C4=60, G3=55, D4=62, G4=67. O
-  //    quique de oitava C<->G é o charme do trecho e sobreviveu inteiro.
-  //
-  // 4. BPM 70: pulsos de colcheia a 0,43 s.
-  //
-  // 5. REVISÃO 27/08: níveis comprimidos para 4/7/9. O nível 3 agora
-  //    fecha a célula de 8 sílabas e pousa no C do reinício (fecho de
-  //    ciclo, como 'teen-spirit') em vez de repetir a célula inteira.
-  // ---------------------------------------------------------------------
   {
-    // Revisada em 02/12/2026: a versão antiga alternava C-G. O refrão é
-    // C-C-C-D-G-D duas vezes, conferido em pianoletternotes.blogspot.com (uma
-    // oitava abaixo).
+    // Reescrita em 09/12/2026: "po-pi-po-pi-po po-pi-po" é Dó Sol Dó Sol Dó Ré
+    // Sol Ré, com o "pi" curto, e volta em todo refrão (mais de 15 vezes na
+    // transcrição). A versão de 02/12 (Dó Dó Dó Ré Sol Ré) não foi reconhecida.
+    // Dó maior, uma oitava abaixo da fonte (55 a 67).
+    // Fonte: pianoletternotes.blogspot.com (PoPiPo, 2023).
     id: 'popipo',
     name: 'PoPiPo (Hatsune Miku)',
-    bpm: 70,
+    bpm: 76,
     versions: {
       1: [
-        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
-        { midi: 62, beats: 1.5 },
+        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 }, { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 },
+        { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 2 },
       ],
       2: [
-        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
-        { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 1.5 },
+        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 }, { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 },
+        { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 1 },
+        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 }, { midi: 60, beats: 0.5 }, { midi: 55, beats: 2 },
       ],
       3: [
-        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
-        { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 1 },
-        { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.75 }, { midi: 60, beats: 0.5 },
-        { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 2 },
+        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 }, { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 },
+        { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 1 },
+        { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 }, { midi: 60, beats: 0.5 }, { midi: 55, beats: 0.25 },
+        { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 62, beats: 2 },
       ],
     },
   },
-  // ---------------------------------------------------------------------
-  // Hakuna Matata — O Rei Leão (Elton John / Tim Rice)
-  //
-  // 1. FONTES: DUAS independentes concordam no desenho cromático de
-  //    "Ha-ku-na ma-ta-ta" = D-Eb-D Eb-D-C (noobnotes, com oitavas;
-  //    pianoletternotes, mesmo contorno). "What a wonderful phrase" =
-  //    A-C-C-A-C-D e "Ain't no passing craze" = A-C-Eb-D-D (noobnotes).
-  //
-  // 2. TRANSPOSIÇÃO: -12 (regra R1) — a fonte está na oitava 5 (D5=74 e
-  //    Eb5=75 estouram o teto 72): D4=62, Eb4=63, C4=60, A3=57.
-  //
-  // 3. CORTES (revisão 27/08): a frase-resposta inteira tem 6 sílabas
-  //    ("what a wonderful phrase") e estourava o teto de 10 notas do
-  //    padrão. Ficou de fora o pickup "what a" (MIDIs 57 60, 0.5 cada)
-  //    — o nível 3 emenda direto em "won-der-ful phrase" (C-A-C-D), a
-  //    parte melódica da resposta. "Ain't no passing craze" nunca
-  //    coube (MIDIs, se um dia servir: 57 60 63 62 62).
-  //
-  // 4. BPM 64: original ~132; as colcheias ficam a 0,47 s.
-  // ---------------------------------------------------------------------
   {
+    // Reescrita em 09/12/2026: faltava o "what a" e o ritmo estava travado.
+    // Agora "Ha-ku-na ma-ta-ta / what a won-der-ful phrase / ain't no pass-ing
+    // craze" inteiro. Em Dó, como o arranjo da Musicnotes (59 a 65), mais claro
+    // que o Sib das fontes. Fontes: noobnotes.net e pianoletternotes (a primeira
+    // frase bate nas duas; o resto é do noobnotes). Ritmo estimado.
     id: 'hakuna-matata',
     name: 'Hakuna Matata (O Rei Leão)',
-    bpm: 64,
+    bpm: 76,
     versions: {
-      // Nível 1: "Ha-ku-na ma—" — o balanço cromático D-Eb-D-Eb.
       1: [
-        { midi: 62, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 62, beats: 1 }, { midi: 63, beats: 2 },
+        { midi: 64, beats: 0.5 }, { midi: 65, beats: 1 }, { midi: 64, beats: 0.5 }, { midi: 65, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 2 },
       ],
-      // Nível 2: "Ha-ku-na ma-ta-ta!" completo, assentando no C.
       2: [
-        { midi: 62, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 62, beats: 1 },
-        { midi: 63, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 60, beats: 2 },
+        { midi: 64, beats: 0.5 }, { midi: 65, beats: 1 }, { midi: 64, beats: 0.5 }, { midi: 65, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 2 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 64, beats: 2 },
       ],
-      // Nível 3: + "won-der-ful phrase" (C-A-C-D), a resposta sem o
-      // pickup "what a" — ver CORTES acima.
       3: [
-        { midi: 62, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 62, beats: 1 },
-        { midi: 63, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 60, beats: 1 },
-        { midi: 60, beats: 0.5 }, { midi: 57, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 62, beats: 2 },
+        { midi: 64, beats: 0.5 }, { midi: 65, beats: 1 }, { midi: 64, beats: 0.5 }, { midi: 65, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 2 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 64, beats: 2 },
+        { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 2 },
       ],
     },
   },
@@ -976,6 +843,453 @@ export const MELODIES = [
         { midi: 54, beats: 1 }, { midi: 53, beats: 1 }, { midi: 53, beats: 1 },
         { midi: 53, beats: 0.5 }, { midi: 53, beats: 0.5 }, { midi: 54, beats: 0.5 },
         { midi: 51, beats: 2 },
+      ],
+    },
+  },
+  // ---------------------------------------------------------------------
+  // GÊNEROS NOVOS — 07/12/2026: forró e rap. O banco não tinha nenhuma
+  // música brasileira. Regra da equipe: o trecho é a melodia CANTADA do
+  // refrão (ou do verso que todo mundo canta), nunca a introdução da
+  // sanfona ou um riff, porque o público só reconhece a voz.
+  // ---------------------------------------------------------------------
+  {
+    // Luiz Gonzaga. A voz, não a introdução da sanfona (Sol-Lá-Si-Ré...,
+    // que é outro desenho): "Quando olhei a terra ardendo" (nível 3) e o
+    // começo de "qual fogueira de São João" fica de fora para o desafio
+    // não passar de 10 notas. Transposta de Sol para Dó (60 a 67).
+    // Fonte: melodia em código Arduino (wokwi.com/projects/394015579440961537),
+    // conferida de memória nota a nota. O ritmo é o da fonte, simplificado.
+    id: 'asa-branca',
+    name: 'Asa Branca (Luiz Gonzaga)',
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 1 }, { midi: 67, beats: 2 },
+      ],
+      2: [
+        { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 1 }, { midi: 67, beats: 1.5 },
+        { midi: 67, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 64, beats: 2 },
+      ],
+      3: [
+        { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 1 }, { midi: 67, beats: 1.5 },
+        { midi: 67, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 60, beats: 1 }, { midi: 65, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Revisada em 09/12/2026: faltava o Mib do "Been" e a descida Si-Sol antes de
+    // subir no "gangsta's". Refrão de L.V., "Been spending most our lives / living
+    // in the gangsta's paradise", em Dó menor, tom original (55 a 65). O Sib de
+    // passagem em "pa-ra-dise" saiu. Fontes: pianoletternotes (o refrão aparece
+    // duas vezes, igual) e Hooktheory (extensão Sol3 a Fá4, igual).
+    id: 'gangstas-paradise',
+    name: "Gangsta's Paradise (Coolio)",
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 63, beats: 1 }, { midi: 65, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 62, beats: 1 },
+        { midi: 60, beats: 1 }, { midi: 60, beats: 2 },
+      ],
+      2: [
+        { midi: 63, beats: 1 }, { midi: 65, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 62, beats: 1 },
+        { midi: 60, beats: 1 }, { midi: 60, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 60, beats: 0.5 }, { midi: 59, beats: 2 },
+      ],
+      3: [
+        { midi: 63, beats: 1 }, { midi: 65, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 62, beats: 1 },
+        { midi: 60, beats: 1 }, { midi: 60, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 60, beats: 0.5 }, { midi: 59, beats: 1 }, { midi: 55, beats: 0.5 }, { midi: 62, beats: 1 },
+        { midi: 63, beats: 1.5 }, { midi: 62, beats: 1.5 }, { midi: 60, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Revisada em 09/12/2026: as notas eram as do refrão, mas em Sol, sem as
+    // notas longas de "long" e "day" e parando antes da subida. Agora em Sib, tom
+    // original, "It's been a long day / without you my friend / and I'll tell you
+    // all about" (58 a 69). Fontes: pianoletternotes (em Sol, transposta) e
+    // Hooktheory (Sib maior, 80 BPM, extensão do refrão).
+    id: 'see-you-again',
+    name: 'See You Again (Wiz Khalifa e Charlie Puth)',
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 58, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 65, beats: 2 },
+      ],
+      2: [
+        { midi: 58, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 65, beats: 2 }, { midi: 58, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 },
+        { midi: 58, beats: 0.5 }, { midi: 62, beats: 2 },
+      ],
+      3: [
+        { midi: 58, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 65, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 65, beats: 2 }, { midi: 58, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 60, beats: 0.5 },
+        { midi: 58, beats: 0.5 }, { midi: 62, beats: 1.5 }, { midi: 62, beats: 0.5 }, { midi: 65, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 65, beats: 0.5 },
+        { midi: 62, beats: 2 },
+      ],
+    },
+  },
+  // ---------------------------------------------------------------------
+  // POP ATUAL — 07/12/2026, pedido da equipe. Mesma regra: voz do refrão.
+  // ---------------------------------------------------------------------
+  {
+    // Reescrita em 09/12/2026: o gancho "let it all go" não foi reconhecido. Agora
+    // é a linha cantada do refrão, que sobe Dó# Fá# Sol# Lá e volta. Fá# menor,
+    // tom original (61 a 69). Fonte: pianoletternotes.blogspot.com, extensão
+    // conferida no Hooktheory. Ressalva: a música fez pouco sucesso (Reino Unido,
+    // por volta do 60º lugar) e pode seguir desconhecida para o público.
+    id: 'girl-like-me',
+    name: 'Girl Like Me (PinkPantheress)',
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 61, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 68, beats: 2 },
+      ],
+      2: [
+        { midi: 61, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 68, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 64, beats: 1 }, { midi: 64, beats: 2 },
+      ],
+      3: [
+        { midi: 61, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 68, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 64, beats: 1 }, { midi: 64, beats: 2 }, { midi: 61, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 68, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Reescrita em 09/12/2026: a versão anterior (só Sol, Lá e Si) não foi
+    // reconhecida. Agora é o trecho com a extensão exata do refrão no Hooktheory
+    // (Ré4 a Ré5), com o salto de sexta do começo. Sol maior no original, baixada
+    // 5 semitons para Ré (57 a 66). Fonte: pianoletternotes.blogspot.com.
+    // Ressalva: a ligação nota-sílaba não foi confirmada; conferir de ouvido.
+    id: 'manchild',
+    name: 'Manchild (Sabrina Carpenter)',
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 57, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 66, beats: 2.5 }, { midi: 64, beats: 1 },
+        { midi: 62, beats: 2 },
+      ],
+      2: [
+        { midi: 57, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 66, beats: 2.5 }, { midi: 64, beats: 1 },
+        { midi: 62, beats: 2 }, { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 66, beats: 1 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 2 },
+      ],
+      3: [
+        { midi: 57, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 66, beats: 2.5 }, { midi: 64, beats: 1 },
+        { midi: 62, beats: 2 }, { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 66, beats: 1 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 62, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 62, beats: 2 },
+      ],
+    },
+  },
+  // ---------------------------------------------------------------------
+  // MÚSICA BRASILEIRA — 07/12/2026. Nenhuma de 2020 a 2026 tinha a voz em
+  // fonte aberta; estas têm. Fontes em letras (dó ré mi): pianoletternotes,
+  // notasparaflautadoce.blogspot.com e partiturascarlyevandro.wordpress.com.
+  // Fora o pianoletternotes, as fontes não marcam duração: o ritmo daqui é
+  // estimado pela letra e precisa ser conferido de ouvido.
+  // ---------------------------------------------------------------------
+  {
+    // Michel Teló (2011). "Nossa, nossa / Assim você me mata". As três fontes
+    // concordam nas 11 notas (graus 1 1 7 7 6 1 6 1 6 1 6). Transposta de
+    // Si para Sol (64 a 67).
+    id: 'ai-se-eu-te-pego',
+    name: 'Ai Se Eu Te Pego (Michel Teló)',
+    bpm: 72,
+    versions: {
+      1: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 2 },
+      ],
+      2: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 67, beats: 1.5 },
+      ],
+      3: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 64, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Reescrita em 09/12/2026: faltavam o Sol repetido e um Mi, e sem eles a frase
+    // perdia o balanço. "Olha que coisa mais linda / mais cheia de graça / é ela,
+    // menina" com a síncopa do lead sheet (Sol pontuado, Mi Mi Mi Ré, Sol
+    // antecipado). Fá maior (62 a 67). Fontes: três blogs de flauta com as notas
+    // iguais (inesmcgutti.jimdofree.com, escaletaelira e gabrielollem33.blogspot).
+    id: 'garota-de-ipanema',
+    name: 'Garota de Ipanema (Tom Jobim)',
+    bpm: 80,
+    versions: {
+      1: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 2 },
+      ],
+      2: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 2 },
+      ],
+      3: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
+        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Revisada em 09/12/2026: as notas estavam certas, mas eram poucas. Agora o
+    // refrão inteiro: "Avião sem asa / fogueira sem brasa / sou eu assim sem
+    // você". Ré maior, baixada da fonte em Sol para o salto agudo caber (57 a 69).
+    // Fontes: cifrasparaflauta.wordpress.com e inesmcgutti.jimdofree.com (mesmos
+    // intervalos). Discordam na 3ª nota de "sou eu assim" (Ré ou Mi); ficou Ré.
+    id: 'fico-assim-sem-voce',
+    name: 'Fico Assim Sem Você (Claudinho & Buchecha)',
+    bpm: 80,
+    versions: {
+      1: [
+        { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 2 },
+      ],
+      2: [
+        { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 },
+        { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 66, beats: 2 },
+      ],
+      3: [
+        { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 },
+        { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 66, beats: 1.5 },
+        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 2 },
+      ],
+    },
+  },
+  // ---------------------------------------------------------------------
+  // MAIS MÚSICA BRASILEIRA — 07/12/2026, segunda leva. Fonte principal:
+  // joanir.com, blog aberto com cada nota embaixo da sílaba da letra (por
+  // isso o alinhamento é confiável). Nenhuma fonte marca duração: o ritmo é
+  // estimado pela letra e precisa ser conferido de ouvido.
+  // ---------------------------------------------------------------------
+  {
+    // Reescrita em 09/12/2026: o verso "Quando eu digo" não foi reconhecido. Agora
+    // é o refrão do karaokê, "E nessa loucura de dizer que não te quero". Mi
+    // bemol (63 a 68). Fonte: joanir.com (notas sob as sílabas). Ritmo estimado.
+    // O refrão abre com quatro Sol iguais: no modo fácil quem identifica é o
+    // ritmo, e a música só firma no "de dizer".
+    id: 'evidencias',
+    name: 'Evidências (Chitãozinho & Xororó)',
+    bpm: 72,
+    versions: {
+      1: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 68, beats: 1 }, { midi: 67, beats: 2 },
+      ],
+      2: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 68, beats: 1 }, { midi: 67, beats: 1.5 }, { midi: 65, beats: 0.5 }, { midi: 63, beats: 0.5 },
+        { midi: 67, beats: 2 },
+      ],
+      3: [
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 68, beats: 1 }, { midi: 67, beats: 1.5 }, { midi: 65, beats: 0.5 }, { midi: 63, beats: 0.5 },
+        { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 0.5 },
+        { midi: 68, beats: 1 }, { midi: 67, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Toquinho (1983). "Numa folha qualquer / eu desenho um sol", em Sol
+    // (62 a 67). As duas fontes dão o mesmo desenho; a de flauta escreve "fa",
+    // mas a versão em Dó do joanir confirma que é Fá#.
+    // Fontes: joanir.com (Aquarela) e notasparaflautadoce.blogspot.com.
+    id: 'aquarela',
+    name: 'Aquarela (Toquinho)',
+    bpm: 70,
+    versions: {
+      1: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 1.5 },
+      ],
+      2: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 2 },
+      ],
+      3: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 1.5 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
+        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Los Hermanos (1999). O refrão cantado "Oh, Anna Júlia", duas vezes; o
+    // riff da guitarra que vem depois ficou de fora. Baixada 5 semitons para
+    // caber no teclado (64 a 69). Fonte: joanir.com (Anna Júlia).
+    id: 'anna-julia',
+    name: 'Anna Júlia (Los Hermanos)',
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 64, beats: 1 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.5 },
+        { midi: 69, beats: 1 }, { midi: 64, beats: 2 },
+      ],
+      2: [
+        { midi: 64, beats: 1 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.5 },
+        { midi: 69, beats: 1 }, { midi: 64, beats: 2 },
+        { midi: 64, beats: 1 }, { midi: 68, beats: 2 },
+      ],
+      3: [
+        { midi: 64, beats: 1 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.5 },
+        { midi: 69, beats: 1 }, { midi: 64, beats: 2 },
+        { midi: 64, beats: 1 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.5 },
+        { midi: 69, beats: 1 }, { midi: 64, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Calcinha Preta, forró de banda (anos 2000). "Liga pra mim / eu tenho
+    // tantas coisas", em Lá menor (64 a 72). Fonte: joanir.com (Liga pra Mim).
+    id: 'liga-pra-mim',
+    name: 'Liga pra Mim (Calcinha Preta)',
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 69, beats: 2.5 },
+      ],
+      2: [
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 69, beats: 2.5 },
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 72, beats: 2 },
+      ],
+      3: [
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 69, beats: 2.5 },
+        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 72, beats: 1 }, { midi: 71, beats: 0.5 }, { midi: 69, beats: 0.5 },
+        { midi: 67, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Zé Felipe e Ana Castela (2025), a única sertaneja atual com fonte
+    // aberta. O refrão "Quem só me fez chorar? Tu / Quem só me fez beber",
+    // uma oitava abaixo da fonte (55 a 63); o "(A solidão)" do fundo ficou
+    // de fora. Fonte: joanir.com (Sua Boca Mente).
+    id: 'sua-boca-mente',
+    name: 'Sua Boca Mente (Zé Felipe e Ana Castela)',
+    bpm: 72,
+    versions: {
+      1: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 },
+        { midi: 58, beats: 0.5 }, { midi: 57, beats: 1.5 },
+      ],
+      2: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 },
+        { midi: 58, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 55, beats: 1 },
+        { midi: 62, beats: 0.5 }, { midi: 60, beats: 2 },
+      ],
+      3: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 },
+        { midi: 58, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 55, beats: 1 },
+        { midi: 62, beats: 0.5 }, { midi: 60, beats: 1.5 },
+        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 60, beats: 0.5 }, { midi: 58, beats: 0.5 }, { midi: 57, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Entrou em 07/12/2026 a pedido da equipe: a música do Canal Mii do Wii
+    // (tema instrumental, vale a melodia principal). O original fica em Ré e
+    // chega a Dó#5; baixada 2 semitons para Dó, só teclas brancas (59 a 71).
+    // A anacruse Dó#-Ré do começo ficou de fora (a versão fácil da fonte
+    // também omite). Não é a "Wii Sports" retirada em 02/12/2026.
+    // Fonte: pianoletternotes.blogspot.com (Mii Channel Theme, versões hard e
+    // fácil, que batem entre si).
+    id: 'mii-channel',
+    name: 'Canal Mii (Wii)',
+    bpm: 74,
+    versions: {
+      1: [
+        { midi: 64, beats: 1 },
+        { midi: 67, beats: 0.5 },
+        { midi: 71, beats: 1 },
+        { midi: 67, beats: 1 },
+        { midi: 64, beats: 1 },
+      ],
+      2: [
+        { midi: 64, beats: 1 },
+        { midi: 67, beats: 0.5 },
+        { midi: 71, beats: 1 },
+        { midi: 67, beats: 1 },
+        { midi: 64, beats: 0.5 },
+        { midi: 60, beats: 0.5 },
+        { midi: 60, beats: 0.5 },
+        { midi: 60, beats: 2.5 },
+      ],
+      3: [
+        { midi: 64, beats: 1 },
+        { midi: 67, beats: 0.5 },
+        { midi: 71, beats: 1 },
+        { midi: 67, beats: 1 },
+        { midi: 64, beats: 0.5 },
+        { midi: 60, beats: 0.5 },
+        { midi: 60, beats: 0.5 },
+        { midi: 60, beats: 2.5 },
+        { midi: 59, beats: 0.5 },
+        { midi: 60, beats: 0.5 },
+        { midi: 64, beats: 0.5 },
+        { midi: 67, beats: 0.5 },
+        { midi: 71, beats: 1 },
+        { midi: 67, beats: 2 },
+      ],
+    },
+  },
+  {
+    // Entrou em 09/12/2026 a pedido da equipe: "Saria's Song" (Lost Woods), de
+    // The Legend of Zelda: Ocarina of Time. Tema instrumental: vale a melodia
+    // principal. Fá lídio, só teclas brancas, uma oitava abaixo do original
+    // (53 a 64). Os cortes caem em fim de frase: o desenho Fá-Lá-Si (nível 1,
+    // a "cara" da música), ele repetido (nível 2) e a frase até o Ré (nível 3).
+    // Fonte: pianoletternotes.blogspot.com (Saria's Song, Legend of Zelda), com
+    // ritmo; notas conferidas no stlocarina.com.
+    id: 'sarias-song',
+    name: "Saria's Song (Zelda: Ocarina of Time)",
+    bpm: 76,
+    versions: {
+      1: [
+        { midi: 53, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 59, beats: 2 },
+      ],
+      2: [
+        { midi: 53, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 59, beats: 1 },
+        { midi: 53, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 59, beats: 2 },
+      ],
+      3: [
+        { midi: 53, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 59, beats: 1 },
+        { midi: 53, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 59, beats: 1 },
+        { midi: 53, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 59, beats: 0.5 },
+        { midi: 64, beats: 0.5 }, { midi: 62, beats: 2 },
       ],
     },
   },

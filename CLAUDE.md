@@ -14,7 +14,7 @@ Repositório: github.com/ProjetoConectandoUFC/pianoplayground (branch de trabalh
 ## Mapa do código
 
 - `src/App.tsx`: monta os três jogos. O Genius fica sempre montado (só oculto); Tipográfico e Gelatina montam e desmontam.
-- `src/genius/`: JS vanilla montado direto no DOM (`renderer.js`, `game.js`, `piano.js`, `melodies.js`, `tomates.js`, `espelho.js` para o telão). CSS escopado em `.genius-root` (`genius.css`).
+- `src/genius/`: JS vanilla montado direto no DOM (`renderer.js`, `game.js`, `piano.js`, `melodies.js`, `tomates.js`, `espelho.js` para o telão; `conferencia.js` é temporário, ver as decisões do Genius). CSS escopado em `.genius-root` (`genius.css`).
 - `src/gelatina/`: React + motor em texto (`services/gelatinaEngine.ts`). Fontes e cores em `constants.ts` (`TODAS_AS_FONTES`).
 - `src/typographic/`: Piano Tipográfico (React).
 - `src/shared/`: entrada MIDI/teclado, janela de projeção (`projectionWindow.ts`) e a moldura comum (`ui/`: gaveta, barra, `LacosFundo`, tokens em `ui.css`).
@@ -30,13 +30,14 @@ Repositório: github.com/ProjetoConectandoUFC/pianoplayground (branch de trabalh
 - Comentários do código em português, explicando o porquê das escolhas.
 - Preferências salvas em localStorage mudam de formato com flags de migração (ex.: `coresIdentidadeV2`, `lacosV2`); siga esse padrão.
 - A janela de projeção (telão) precisa refletir qualquer mudança visual; teste os dois.
+- Melodias do Genius: o trecho é a parte mais tocada e reconhecida da música, seja o refrão cantado ou um riff marcante (Smoke on the Water, Smells Like Teen Spirit). Substitui a regra de 07/12 que proibia riff (09/12/2026). As 17 aprovadas pela equipe estão listadas nas decisões do Genius: não mexer nelas sem pedido.
 - Registre decisões novas em `docs/decisoes/` (data, o que mudou, por quê).
 
 ## Histórico de decisões
 
 Leia antes de mexer em cada jogo:
 
-- `docs/decisoes/genius-layout-decisoes.md`: Genius (tela, modos fácil e desafio, tomate, telão, tamanho do piano, indicação de fase memorizar/tocar, prazo da próxima nota, cartões sem pontuação), laços e cores dos pianos.
+- `docs/decisoes/genius-layout-decisoes.md`: Genius (tela, modos fácil e desafio, tomate, telão, tamanho do piano, indicação de fase memorizar/tocar, prazo da próxima nota, cartões sem pontuação, avanço automático de estágio em 3 s, engrenagem oculta só na vez do jogador, regra do refrão cantado e banco por gênero), laços e cores dos pianos.
 - `docs/decisoes/gelatina-fontes-decisoes.md`: fontes do Gelatina.
 - `docs/decisoes/gelatina-sombra-decisoes.md`: sombra das letras do Gelatina (opcional, desligada por padrão).
 - `docs/decisoes/gelatina-repouso-sem-distorcao.md`: letras do Gelatina sem distorção em repouso (escala igual na largura e na altura).

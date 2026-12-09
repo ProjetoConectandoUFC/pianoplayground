@@ -55,6 +55,71 @@ Decisões aplicadas no código (pianoplayground/src):
   - Conferidas e mantidas: Mario, Tetris, Marcha Imperial, Piratas, Missão Impossível, Game of Thrones, Simpsons, Seven Nation Army, Smells Like Teen Spirit, e as quatro reescritas antes neste dia.
   - Sem confirmação, mantidas como estavam: Hakuna Matata, The Fate of Ophelia e Perry. As partituras achadas não deixavam ver qual linha era a melodia. Alguém da equipe precisa tocar de ouvido.
   - Conferido no navegador: APT. vencida nos três estágios do desafio (3, 6 e 9 bolinhas). Todas as notas dentro do teclado (Dó3 a Dó5). tsc e build sem erros. O som não foi ouvido.
+- 07/12/2026, regra do trecho e gêneros novos:
+  - (Substituída em 09/12/2026: agora vale refrão ou riff, o que for mais tocado. Ver "Revisão de reconhecimento".)
+  - REGRA: o trecho de cada música é a melodia CANTADA do refrão (ou do verso que o público canta junto). Riff de instrumento, introdução de sanfona, sample de piano ou linha de baixo não valem, porque o público não reconhece. Refrão só falado, sem altura definida, tira a música da lista.
+  - Motivo: o objetivo da semana é uma lista reconhecível e atual. A classificação por gênero mostrou que o banco não tinha nenhuma música brasileira, nenhum rap e nenhum forró (filme dominava, com 8 das 26).
+  - Escolhidas pela equipe: rap (AmarElo, Gangsta's Paradise, Lose Yourself, Negro Drama, Still D.R.E.) e forró (Asa Branca, Tá Rocheda, Esperando na Janela).
+  - Incluídas (28 melodias):
+    - "Asa Branca (Luiz Gonzaga)" (id asa-branca): a voz de "Quando olhei a terra ardendo", em Dó (60 a 67), 5, 8 e 10 notas. Fonte: melodia em código Arduino (wokwi.com/projects/394015579440961537), conferida de memória. A introdução da sanfona é outro desenho e ficou de fora.
+    - "Gangsta's Paradise (Coolio)" (id gangstas-paradise): o refrão cantado por L.V., em Dó menor (60 a 65), 5, 8 e 12 notas. Fonte: pianoletternotes.blogspot.com.
+  - Cortadas pela regra (o refrão é falado e o que se reconhece é o instrumento): Lose Yourself, Negro Drama e Still D.R.E.
+  - Pendentes, sem fonte aberta com as notas da voz (alguém da equipe precisa tirar de ouvido): AmarElo ("Ano passado eu morri, mas esse ano eu não morro") e Tá Rocheda (o refrão).
+  - Esperando na Janela: as fontes (cifrasstudio.blogspot.com e gotabs.com) dão as notas sem ritmo e discordam numa nota. O refrão "Por isso eu vou na casa dela" abre com cinco Sol seguidos, então o modo fácil (2, 4 e 6 notas) não identifica a música. Ficou de fora até a equipe decidir o trecho e conferir de ouvido.
+  - Conferido no navegador: as duas aparecem em "Escolher melodia" e a partida começa com Asa Branca. tsc e build sem erros. O som não foi ouvido.
+- 07/12/2026, pop atual e rap (pedido da equipe). São 31 melodias:
+  - "See You Again (Wiz Khalifa e Charlie Puth)" (id see-you-again): refrão "It's been a long day without you, my friend", em Sol, 5, 8 e 10 notas. Fonte: pianoletternotes.blogspot.com, conferida sílaba por nota.
+  - "Girl Like Me (PinkPantheress)" (id girl-like-me): o gancho "let it all go" e o começo da linha seguinte, em Fá# menor, 4, 8 e 12 notas. Fonte: pianoletternotes.blogspot.com, tom no Hooktheory. A segunda frase vinha harmonizada e foi tirada a voz de cima; conferir de ouvido.
+  - "Manchild (Sabrina Carpenter)" (id manchild): refrão "Manchild, why you always running from your feelings", em Sol, 5, 8 e 12 notas. Fonte: pianoletternotes.blogspot.com, tom no Hooktheory. Usa só Sol, Lá e Si, então o ritmo é o que identifica; o nível 1 ganhou a 5ª nota da frase porque 4 não bastavam.
+  - Conferido no navegador: as cinco novas aparecem na lista e o nome mais longo cabe na tela. tsc e build sem erros. O som não foi ouvido.
+- 07/12/2026, busca de músicas brasileiras com a voz em fonte aberta:
+  - Nenhuma de 2020 a 2026 tem as notas abertas (Cifra Melódica pede login; as outras são pagas ou só imagem). Para as atuais (Leão, Nosso Quadro, Evidências, Coração Cachorro, Tubarões), a equipe precisa tirar de ouvido.
+  - Incluídas as seis achadas com fonte, a pedido da equipe. São 37 melodias:
+    - "Ai Se Eu Te Pego (Michel Teló)" (id ai-se-eu-te-pego): "Nossa, nossa / Assim você me mata", em Sol, 4, 8 e 11 notas. Três fontes iguais.
+    - "Cai, Cai, Balão" (id cai-cai-balao): a quadra inteira, em Dó, 4, 8 e 14 notas (14 para a frase terminar em "mão").
+    - "Anunciação (Alceu Valença)" (id anunciacao): "Na bruma leve das paixões que vêm de dentro", em Sol, 4, 8 e 13 notas.
+    - "Garota de Ipanema (Tom Jobim)" (id garota-de-ipanema): "Olha que coisa mais linda", em Fá, 5, 8 e 12 notas. Ritmo sincopado simplificado.
+    - "Fico Assim Sem Você (Claudinho & Buchecha)" (id fico-assim-sem-voce): "Avião sem asa / fogueira sem brasa", em Ré, 5, 6 e 12 notas.
+    - "Como É Grande o Meu Amor por Você (Roberto Carlos)" (id como-e-grande): o verso do título, em Dó, 4, 8 e 11 notas. Confiança média; conferir de ouvido primeiro.
+  - Fontes: pianoletternotes.blogspot.com (Ai Se Eu Te Pego e Garota de Ipanema), notasparaflautadoce.blogspot.com e partiturascarlyevandro.wordpress.com. Fora as do pianoletternotes, o ritmo é estimado pela letra.
+  - Conferido no navegador: as seis aparecem na lista e o nome mais longo (Roberto Carlos) cabe numa linha. Todas as notas entre 48 e 72 e cada nível começa como o anterior. tsc e build sem erros. O som não foi ouvido.
+- 07/12/2026, segunda leva brasileira (pedido da equipe). Chegou a 51 melodias; ficou em 44 depois da retirada das cantigas:
+  - Música popular, fonte principal joanir.com (blog aberto com cada nota embaixo da sílaba, o que dá alinhamento confiável; não marca duração, então o ritmo é estimado):
+    - "Evidências (Chitãozinho & Xororó)" (id evidencias): o verso "Quando eu digo que deixei de te amar", 5, 8 e 11 notas. O refrão "E nessa loucura" abre com quatro notas iguais e ficou de fora.
+    - "Aquarela (Toquinho)" (id aquarela): "Numa folha qualquer / eu desenho um sol", 5, 6 e 12 notas. Duas fontes (joanir e notasparaflautadoce).
+    - "Anna Júlia (Los Hermanos)" (id anna-julia): o refrão "Oh, Anna Júlia" duas vezes, 5, 7 e 10 notas, 5 semitons abaixo.
+    - "Liga pra Mim (Calcinha Preta)" (id liga-pra-mim): "Liga pra mim / eu tenho tantas coisas", 4, 8 e 11 notas.
+    - "O Xote das Meninas (Luiz Gonzaga)" (id xote-das-meninas): "Ela só quer, só pensa em namorar", 4, 8 e 14 notas.
+    - "Cheia de Charme (Guilherme Arantes)" (id cheia-de-charme): o refrão, 5, 6 e 12 notas.
+    - "Sua Boca Mente (Zé Felipe e Ana Castela)" (id sua-boca-mente): o refrão "Quem só me fez chorar? Tu", 5, 8 e 14 notas. Única sertaneja atual com fonte aberta; o ano (2025) não foi conferido.
+  - Cantigas de roda: entraram e foram RETIRADAS no mesmo dia, a pedido da equipe (não combinam com a proposta da lista, que é ser atual). Eram Ciranda Cirandinha, Atirei o Pau no Gato, O Sapo Não Lava o Pé, Peixe Vivo, Escravos de Jó, Pirulito Que Bate Bate e Marcha Soldado. Fontes, caso voltem: musicasflautadoceantonio.blogspot.com e o guia de flauta doce do cifravisual.com.br. Fica registrado que até 16 bolinhas cabem numa linha em 1280x720 (testado com Peixe Vivo).
+  - Com a retirada, o banco fica com 44 melodias.
+  - Ficaram de fora:
+    - Velha Infância: as duas fontes discordam no salto do começo (sétima ou quinta). Conferir de ouvido.
+    - Hino Nacional (ritmo confirmado no pianoletternotes): ficou para a equipe decidir, porque no jogo ele levaria vaia e tomate na derrota.
+    - Com fonte, mas com ressalva: Borbulhas de Amor (Fagner), Ainda Bem, Vamos Fugir, Jura, Será, O Cravo Brigou com a Rosa.
+    - Descartadas por abrir com muitas notas iguais: Meu Abrigo, Trem-Bala, É Tarde Demais, Morena Tropicana, Eu Sei Que Vou Te Amar.
+    - Sem fonte aberta: Trem das Onze, Mas Que Nada, País Tropical, Tempo Perdido, Ilariê, Tema da Vitória, Sítio do Picapau Amarelo, Lepo Lepo, Baile de Favela, entre outras.
+  - Conferido no navegador: as 7 de música popular aparecem na lista. tsc e build sem erros (também depois da retirada). O som não foi ouvido.
+
+- 07/12/2026, revisão pelo relatório de reconhecimento e semelhança (estimativa, sem teste com público). Pedido da equipe. São 36 melodias:
+  - Retiradas: Cai, Cai, Balão, Anunciação, O Xote das Meninas, Cheia de Charme, Como É Grande o Meu Amor por Você, James Bond, Indiana Jones, Game of Thrones e Tetris. Game of Thrones também estava na lista de "confirmar notas"; valeu a retirada.
+  - Trocada: "Perry, o Ornitorrinco" saiu e entrou "Phineas e Ferb (abertura)" (id phineas-e-ferb), a abertura cantada ("São três meses de férias passam depressa" na dublagem; "There's a hundred and four days of summer vacation" no original), 5, 8 e 13 notas. Fonte: pianoletternotes.blogspot.com. A dublagem mantém a melodia; o encaixe das sílabas em português não foi conferido de ouvido. As primeiras notas são repetidas, então quem identifica é o ritmo.
+  - Incluída: "Canal Mii (Wii)" (id mii-channel), a música do Canal Mii, baixada 2 semitons para Dó, 5, 8 e 14 notas. Fonte: pianoletternotes.blogspot.com (versões hard e fácil batem).
+  - Reescritas para o trecho que o público canta:
+    - APT.: a abertura do refrão, "Don't you want me like I want you, baby / Don't you need me", 5, 8 e 14 notas. Fontes: pianonotes.in, pianoenthalpy.com e pianoletternotes (ritmo). O reconhecimento firma em "want you, baby", no nível 3; no modo fácil depende do ritmo. As fontes dão o "apateu" como Sib-Dó (estava Ré#-Dó).
+    - Pokémon (abertura): o refrão "Pokémon! Temos que pegar! / Só eu e você", começando no grito "Po-ké-mon", 5, 8 e 14 notas. Fontes: noobnotes.net e pianoletternotes. As 5 notas de "só eu e você" têm uma fonte só e ritmo estimado.
+    - Ghostbusters: o gancho cantado "Who you gonna call? Ghostbusters!" e "If there's something weird", 5, 8 e 13 notas, em Si. Fonte única: sheets-geek.com (partitura da melodia com letra).
+    - Super Mario Bros.: a partitura do tema Overworld com o ritmo certo (antes as notas eram todas de 1 tempo) e, no nível 3, a frase seguinte (Dó Sol Mi / Lá Si Sib Lá), 5, 7 e 14 notas. Fonte: pianoletternotes, alturas conferidas no noobnotes.
+  - Conferida: Os Simpsons estava errada a partir da 8ª nota (Lá, Fá# e Sol uma oitava acima, tudo em semínimas). Corrigida para Dó Mi Fá# Lá Sol, Mi Dó Lá, Fá# Fá# Fá# Sol com o ritmo pontuado, 5, 8 e 12 notas. Fonte: pianoletternotes (versão hard).
+  - Conferido no navegador: nenhuma retirada aparece na lista; Phineas e Ferb e Canal Mii aparecem; estágio 1 do Canal Mii vencido. Todas as 36 com notas entre 48 e 72 e cada nível começando como o anterior. tsc e build sem erros. O som não foi ouvido.
+
+
+- 09/12/2026, incluída "Saria's Song (Zelda: Ocarina of Time)" (id sarias-song), a pedido da equipe. São 37 melodias:
+  - Tema instrumental (Lost Woods), melodia principal em Fá lídio, só teclas brancas, uma oitava abaixo do original (53 a 64). 3, 6 e 11 notas: o desenho Fá-Lá-Si, ele repetido e a frase até o Ré. Os três cortes caem em fim de frase; o nível 1 tem 3 notas porque a 4ª e a 5ª já começam a repetição.
+  - Fonte: pianoletternotes.blogspot.com (notas e ritmo); notas conferidas no stlocarina.com.
+  - Conferido no navegador: aparece em "Escolher melodia" e na conferência; estágio 1 vencido. tsc e build sem erros. O som não foi ouvido.
+
 
 ## Botões do resultado e rodízio (04/11/2026)
 
@@ -158,3 +223,32 @@ Decisões aplicadas no código (pianoplayground/src):
 - Como foi feito: em :root[data-ui-jogo="genius"] (src/shared/ui/ui.css), --ui-mono passa a valer --ui-font (Poppins). Uma linha troca tudo e vale também no telão, que copia os atributos do <html>. Tipográfico e Gelatina continuam com a Plex Mono.
 - Exceção: o console do observador (.debug-panel) segue monoespaçado, com a fonte escrita direto no CSS, para alinhar as linhas do registro. Ele não aparece para o jogador.
 - Conferido no navegador: com a gaveta aberta, os 72 elementos com texto visíveis no Genius (fora o console) estão em Poppins. tsc e build sem erros.
+
+## Avanço automático e configurações sempre à mão (07/12/2026)
+
+- Cartão "Estágio N conquistado!": passa sozinho para o próximo estágio em 3 s. O botão continua e adianta o avanço; o texto conta "Próximo estágio em 3 s →", "2 s", "1 s". O ESC ou trocar de jogo cancelam (o timer é limpo no hideOverlay). Os outros cartões (fim do fácil, campeão, derrota) seguem esperando o clique, porque pedem uma escolha.
+  - Motivo: no estande a fila andava devagar quando ninguém clicava entre os estágios.
+- Botão de configurações (engrenagem): disponível em todo momento, menos na vez do jogador. Antes ele ficava coberto pelo cartão de resultado (overlay em tela cheia, z 10). Agora o cabeçalho fica acima do cartão, do confete e dos tomates (z 13), e só a engrenagem recebe clique; o resto da faixa deixa o clique passar.
+  - Na vez do jogador (estado INPUT) a engrenagem some sem mexer no layout (visibility), fica desativada, a tecla A não abre a gaveta e a gaveta, se estiver aberta, fecha. Motivo: a gaveta cobria o piano enquanto o prazo da próxima nota corria.
+  - No telão a engrenagem já ficava oculta; o texto da contagem do botão chega pelo espelho (MutationObserver copia texto e classes).
+- Conferido no navegador: estágio 1 vencido, o botão contou 3 e 2 s e o jogo passou sozinho para o estágio 2; a engrenagem sumiu só no INPUT e ficou clicável sobre o cartão. tsc e build sem erros. A janela do telão não abriu no navegador de teste (bloqueio de janela nova), então o telão não foi visto.
+
+## Conferência das melodias, temporária (07/12/2026)
+
+- Na gaveta, seção "Conferência das melodias (teste)": "Ouvir todas, fácil e desafio" toca, música por música, o último estágio das duas fases (o trecho de 6 notas do fácil e o nível 3 do desafio), com "N/36 · nome" e a fase na tela. "Começar por" escolhe de onde começar e "Ouvir só esta" toca uma. ESC, A ou o mesmo botão (vira "Parar a conferência") param; começar uma partida ou trocar de jogo também.
+- Motivo: no período de testes a equipe precisa ouvir o banco inteiro rápido, sem jogar cada música. Usa as mesmas funções da demonstração (playNote e flash, 75% de nota e 25% de respiro), então soa igual ao jogo.
+- É TEMPORÁRIA e foi feita para sair fácil: tudo está em src/genius/conferencia.js (a seção da gaveta é criada por ele, sem markup nem CSS próprios). Para retirar: apagar o arquivo e, em renderer.js, as linhas marcadas "CONFERÊNCIA" (o import no topo e a chamada montarConferencia, junto do setupDebugUi).
+- Conferido no navegador: a seção aparece no fim da gaveta com as 36 músicas; "Ouvir só esta" no Mario fechou a gaveta, mostrou "1/36 · Super Mario Bros." nas duas fases (6 e 14 notas) e acendeu as teclas; "Ouvir todas" a partir da 35 mostrou o nome e o ESC parou e devolveu a tela inicial. tsc e build sem erros. O som não foi ouvido.
+
+## Revisão de reconhecimento das melodias (09/12/2026)
+
+- A equipe ouviu o banco e aprovou 17 músicas como reconhecíveis: Os Simpsons, Star Wars (pode mudar um pouco), Marcha Imperial, Piratas do Caribe (mais ou menos), Pantera Cor-de-Rosa, Missão Impossível, Smoke on the Water, Smells Like Teen Spirit, Phineas e Ferb, In the End, Asa Branca, Ai Se Eu Te Pego, Aquarela, Anna Júlia, Liga pra Mim, Canal Mii (Wii) e Saria's Song. Essas não mudam sem pedido.
+- REGRA NOVA: o trecho é a parte mais tocada da música, seja o refrão cantado ou um riff marcante. Substitui a regra de 07/12 que proibia riff. Motivo: entre as aprovadas há vários riffs (Smoke on the Water, Teen Spirit, In the End, Missão Impossível), e nas reprovadas o refrão às vezes não identificava.
+- As outras 20 foram pesquisadas de novo, com transcrições em nomes de notas (fonte anotada em cada entrada de melodies.js). 19 foram reescritas:
+  - Trecho trocado: Pokémon (verso "Eu quero ser o melhor"), Ghostbusters (riff do baixo, Si Si Ré Ré# Fá# Lá Sol#), Dancing Queen ("Dancing queen, young and sweet, only seventeen"), Golden (refrão "We're goin' up, up, up" e "Gonna be golden"; o trecho antigo era o riff instrumental), APT. (o canto "a-pa-teu"), The Fate of Ophelia (verso "I heard you calling on the megaphone"), POP/STARS (refrão "So keep your eyes on me now"), Girl Like Me (linha cantada do refrão), Manchild e Evidências (refrão "E nessa loucura").
+  - Mesmo trecho, notas ou ritmo corrigidos: Mario (só o andamento, de 78 para 100), Stranger Things (arpejo com o Dó agudo e a troca para Si), Seven Nation Army (ritmo pontuado), PoPiPo (Dó Sol Dó Sol Dó Ré Sol Ré), Hakuna Matata (frase inteira, em Dó), Gangsta's Paradise (Mib do começo e descida Si-Sol), See You Again (em Sib, com as notas longas), Garota de Ipanema (Sol repetido e síncopa) e Fico Assim Sem Você (refrão inteiro).
+  - Sua Boca Mente ficou como estava: não há transcrição aberta confiável do refrão. A pesquisa indicou que a música é uma versão de "You're Still the One" (Shania Twain), o que não foi conferido. Fica para a equipe decidir se tira de ouvido ou retira.
+- Andamento: alguns passaram da faixa 55-80 (Mario 100, Ghostbusters e Stranger Things 84) porque o ritmo corrido é o que identifica. A colcheia do Mario estava em 385 ms; o original tem 150 ms.
+- Comprimento: alguns níveis 3 passaram de 14 notas (até 20, Garota de Ipanema), para a frase terminar no fim da palavra. As bolinhas quebram linha se precisarem (flex-wrap).
+- Confiança baixa, conferir de ouvido primeiro: APT. (o "a-pa-teu" pode ser a segunda voz), Manchild (ligação nota-sílaba não confirmada), The Fate of Ophelia (a primeira nota pode ser da introdução) e Girl Like Me (fez pouco sucesso; pode seguir desconhecida). Golden, POP/STARS, PoPiPo e See You Again têm uma só fonte de notas.
+- Conferido: todas as notas entre 48 e 72 e cada nível começa como o anterior (script). tsc e build. O som não foi ouvido.

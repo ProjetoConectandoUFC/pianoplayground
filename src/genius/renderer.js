@@ -2,6 +2,7 @@ import { buildPiano, clearAll, setKeyLabels } from './piano.js';
 import { initMidi, on as onMidi } from './midi.js';
 import { pickRandomMelody, resolveMelody, MELODIES } from './melodies.js';
 import * as Game from './game.js';
+import { montarConferencia } from './conferencia.js'; // CONFERÊNCIA (temporário)
 import {
   primeAudio,
   playWinJingle,
@@ -55,6 +56,7 @@ export function initGenius() {
     pickerList: document.getElementById('picker-list'),
     pickerClose: document.getElementById('picker-close'),
     settingsBtn: document.getElementById('settings-btn'),
+    topbar: document.querySelector('.genius-root .topbar'),
     settingsPanel: document.getElementById('settings-panel'),
     settingSameMelody: document.getElementById('setting-same-melody'),
     settingConsole: document.getElementById('setting-console'),
@@ -92,6 +94,11 @@ export function initGenius() {
   let lastMelodyId = null;
   let nextAction = 'restart'; // 'continue' | 'restart' | 'desafio' | 'repetir' | 'rodizio'
   let nextAction2 = null;     // ação do botão secundário (só no fim do modo fácil)
+  // Avanço automático entre estágios (07/12/2026): o cartão "Estágio N
+  // conquistado!" passa sozinho em 3 s, para a fila do estande andar sem
+  // depender de alguém clicar. O botão continua e adianta o avanço.
+  const AVANCO_AUTO_S = 3;
+  let avancoTimer = null;
 
   // Modo de jogo: 'facil' (2, 4 e 6 notas) ou 'desafio' (as versões completas
   // de cada nível, o funcionamento original). O jogo sempre abre no fácil;
@@ -226,7 +233,12 @@ export function initGenius() {
     ui.countdown.innerHTML = '';
   }
 
+  function cancelarAvancoAuto() {
+    if (avancoTimer) { clearInterval(avancoTimer); avancoTimer = null; }
+  }
+
   function hideOverlay() {
+    cancelarAvancoAuto();
     ui.overlay.classList.add('hidden');
     hideSecondButton();
     ui.overlay.classList.remove('win', 'lose', 'champion');
@@ -287,8 +299,22 @@ export function initGenius() {
     setOverlayBadge(level);
     esconderPontuacao();
     ui.overlaySub.textContent = 'Você acertou todas as notas. No próximo estágio, a melodia fica mais longa.';
-    ui.overlayBtn.textContent = 'Próximo estágio →';
     nextAction = 'continue';
+    // Contagem no próprio botão, para o jogador saber que vai passar sozinho
+    // (o telão espelha o texto). Clicar adianta; ESC ou trocar de jogo
+    // cancelam pelo hideOverlay.
+    cancelarAvancoAuto();
+    let resta = AVANCO_AUTO_S;
+    ui.overlayBtn.textContent = `Próximo estágio em ${resta} s →`;
+    avancoTimer = setInterval(() => {
+      resta -= 1;
+      if (resta > 0) {
+        ui.overlayBtn.textContent = `Próximo estágio em ${resta} s →`;
+        return;
+      }
+      cancelarAvancoAuto();
+      runAction('continue');
+    }, 1000);
   }
 
   function showChampion() {
@@ -392,7 +418,20 @@ export function initGenius() {
     showMelodyPicker(level);
   }
 
+  // Configurações disponíveis em todo momento, menos na vez do jogador
+  // (07/12/2026): abrir a gaveta no meio da resposta cobria o piano e o
+  // prazo da próxima nota continuava correndo. Fora isso (tela inicial,
+  // contagem, demonstração e cartões) a equipe precisa poder trocar modo,
+  // melodia ou tomate sem esperar a rodada acabar.
+  function syncConfigDisponivel(state) {
+    const vezDoJogador = state === Game.States.INPUT;
+    ui.topbar.classList.toggle('vez-jogador', vezDoJogador);
+    ui.settingsBtn.disabled = vezDoJogador;
+    if (vezDoJogador) closeSettings();
+  }
+
   Game.on('state', ({ state, payload }) => {
+    syncConfigDisponivel(state);
     switch (state) {
       case Game.States.IDLE:
         loseToken++;
@@ -701,6 +740,8 @@ export function initGenius() {
 
     if (e.code === 'KeyA') {
       if (e.repeat) return;
+      // Na vez do jogador a gaveta fica fechada (ver syncConfigDisponivel)
+      if (Game.getState() === Game.States.INPUT) return;
       if (isPickerOpen()) { hideMelodyPicker(); return; }
       toggleSettings();
     }
@@ -746,6 +787,9 @@ export function initGenius() {
     if (e.target.checked) showDebugPanel();
     else hideDebugPanel();
   });
+
+  // CONFERÊNCIA (temporário): seção "Conferência das melodias" na gaveta.
+  montarConferencia({ painel: ui.settingsPanel, fecharGaveta: closeSettings });
 
   setupDebugUi();
   initMidi();

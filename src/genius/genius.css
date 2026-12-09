@@ -116,7 +116,16 @@
   justify-content: flex-end;
   padding: 0 24px;
   box-sizing: border-box;
+  /* Acima do cartão de resultado (z 10), do confete (11) e dos tomates (12):
+     a engrenagem precisa ficar clicável também nos cartões (07/12/2026). */
+  z-index: 13;
+  /* A faixa inteira fica por cima, mas só a engrenagem recebe clique: o resto
+     deixa passar para a barra do App e para o cartão. */
+  pointer-events: none;
 }
+.topbar .ui-config { pointer-events: auto; }
+/* Na vez do jogador a engrenagem some (mantendo o espaço) e não abre. */
+.topbar.vez-jogador .ui-config { visibility: hidden; }
 
 /* Gaveta de configurações: as peças vêm da moldura comum (.ui-gaveta). */
 .settings-panel.hidden { display: none; }
