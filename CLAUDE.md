@@ -14,7 +14,7 @@ Repositório: github.com/ProjetoConectandoUFC/pianoplayground (branch de trabalh
 ## Mapa do código
 
 - `src/App.tsx`: monta os três jogos. O Genius fica sempre montado (só oculto); Tipográfico e Gelatina montam e desmontam.
-- `src/genius/`: JS vanilla montado direto no DOM (`renderer.js`, `game.js`, `piano.js`, `melodies.js`, `tomates.js`, `espelho.js` para o telão; `conferencia.js` é temporário, ver as decisões do Genius). CSS escopado em `.genius-root` (`genius.css`).
+- `src/genius/`: JS vanilla montado direto no DOM (`renderer.js`, `game.js`, `piano.js`, `melodies.js`, `tomates.js`, `espelho.js` para o telão). CSS escopado em `.genius-root` (`genius.css`).
 - `src/gelatina/`: React + motor em texto (`services/gelatinaEngine.ts`). Fontes e cores em `constants.ts` (`TODAS_AS_FONTES`).
 - `src/typographic/`: Piano Tipográfico (React).
 - `src/shared/`: entrada MIDI/teclado, janela de projeção (`projectionWindow.ts`) e a moldura comum (`ui/`: gaveta, barra, `LacosFundo`, tokens em `ui.css`).
@@ -37,7 +37,8 @@ Repositório: github.com/ProjetoConectandoUFC/pianoplayground (branch de trabalh
 
 Leia antes de mexer em cada jogo:
 
-- `docs/decisoes/genius-layout-decisoes.md`: Genius (tela, modos fácil e desafio, tomate, telão, tamanho do piano, indicação de fase memorizar/tocar, prazo da próxima nota, cartões sem pontuação, avanço automático de estágio em 3 s, engrenagem oculta só na vez do jogador, regra do refrão cantado e banco por gênero), laços e cores dos pianos.
+- `docs/decisoes/genius-layout-decisoes.md`: Genius (tela, tutorial obrigatório e desafio, dificuldade fácil, médio ou difícil escolhida na tela inicial, tomate, telão, tamanho do piano, indicação de fase memorizar/tocar, prazo da próxima nota, cartões sem pontuação, avanço automático de estágio em 3 s, engrenagem oculta só na vez do jogador, regra do refrão cantado e banco por gênero), laços e cores dos pianos.
+- `docs/decisoes/genius-dificuldade-por-notas.md`: quantidade de notas de cada música do Genius e divisão em fácil, média e difícil (refazer se o banco mudar).
 - `docs/decisoes/gelatina-fontes-decisoes.md`: fontes do Gelatina.
 - `docs/decisoes/gelatina-sombra-decisoes.md`: sombra das letras do Gelatina (opcional, desligada por padrão).
 - `docs/decisoes/gelatina-repouso-sem-distorcao.md`: letras do Gelatina sem distorção em repouso (escala igual na largura e na altura).

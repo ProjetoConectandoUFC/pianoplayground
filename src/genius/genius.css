@@ -363,6 +363,40 @@
 /* Foco do tema sóbrio: contorno amarelo de 3px, afastado 3px */
 .start-btn:focus-visible { outline: 3px solid var(--cn-amarelo); outline-offset: 3px; }
 
+/* ─── Escolha da dificuldade na tela inicial (11/12/2026) ───
+   Fácil, médio e difícil, lado a lado acima do Iniciar partida. Cores
+   chapadas, sem sombra: a opção marcada fica na cor de destaque, como o botão. */
+.modo-inicial {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.modo-inicial.hidden { display: none; }
+.modo-opcao {
+  min-height: var(--alvo-toque);
+  min-width: 132px;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  color: var(--cream);
+  background: transparent;
+  border: 2px solid var(--line-blue);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.modo-opcao:hover { border-color: var(--cream); }
+.modo-opcao:focus-visible { outline: 3px solid var(--cn-amarelo); outline-offset: 3px; }
+/* Marcada em creme: o amarelo fica só para o Iniciar partida, a ação principal */
+.modo-opcao.on { background: var(--cream); border-color: var(--cream); color: var(--cn-tinta); }
+.modo-opcao-nome { font-size: 18px; font-weight: 600; line-height: 1.1; }
+.modo-opcao-dica { font-size: 13px; font-weight: 500; opacity: 0.8; line-height: 1.1; }
+
 /* ─── Piano (estrutura original; só cores e efeitos mudam) ─── */
 .piano-wrap {
   flex: none;

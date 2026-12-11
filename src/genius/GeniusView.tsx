@@ -56,10 +56,19 @@ const GENIUS_MARKUP = `
         <div>
           <span class="ui-rotulo">Modo de jogo</span>
           <div class="ui-segmentado" role="group" aria-label="Modo de jogo">
-            <button type="button" class="ui-segmentado-opcao on" data-modo="facil" aria-pressed="true">Fácil</button>
+            <button type="button" class="ui-segmentado-opcao on" data-modo="tutorial" aria-pressed="true">Tutorial</button>
             <button type="button" class="ui-segmentado-opcao" data-modo="desafio" aria-pressed="false">Desafio</button>
           </div>
-          <p id="setting-modo-dica" class="ui-dica genius-modo-dica">Fácil: 2, 4 e 6 notas nos três estágios. Ao vencer os três, o jogo oferece o modo desafio.</p>
+          <p id="setting-modo-dica" class="ui-dica genius-modo-dica">Tutorial: 2, 4 e 6 notas nos três estágios. Ao vencer os três, o jogo oferece o desafio.</p>
+        </div>
+        <div>
+          <span class="ui-rotulo">Dificuldade</span>
+          <div class="ui-segmentado" role="group" aria-label="Dificuldade">
+            <button type="button" class="ui-segmentado-opcao on" data-dificuldade="facil" aria-pressed="true">Fácil</button>
+            <button type="button" class="ui-segmentado-opcao" data-dificuldade="medio" aria-pressed="false">Médio</button>
+            <button type="button" class="ui-segmentado-opcao" data-dificuldade="dificil" aria-pressed="false">Difícil</button>
+          </div>
+          <p class="ui-dica">A mesma escolha da tela inicial. Sorteia só músicas do grupo, pela quantidade de notas: fácil até 10, médio de 11 a 14, difícil 15 ou mais. Trocar volta ao tutorial.</p>
         </div>
         <label class="ui-interruptor-linha">
           <span class="ui-interruptor-texto">
@@ -148,6 +157,20 @@ const GENIUS_MARKUP = `
       </div>
       <div id="message" class="message">Conecte um teclado MIDI compatível com MPK Mini.</div>
       <div id="melody-name" class="melody-name"></div>
+      <!-- Dificuldade na tela inicial (11/12/2026): escolha de quem joga, vale para
+           o tutorial e para o desafio em seguida. Sorteia músicas pela quantidade
+           de notas. Os mesmos data-dificuldade da gaveta, em sincronia (renderer.js). -->
+      <div id="dificuldade-inicial" class="modo-inicial" role="group" aria-label="Dificuldade">
+        <button type="button" class="modo-opcao on" data-dificuldade="facil" aria-pressed="true">
+          <span class="modo-opcao-nome">Fácil</span><span class="modo-opcao-dica">até 10 notas</span>
+        </button>
+        <button type="button" class="modo-opcao" data-dificuldade="medio" aria-pressed="false">
+          <span class="modo-opcao-nome">Médio</span><span class="modo-opcao-dica">11 a 14 notas</span>
+        </button>
+        <button type="button" class="modo-opcao" data-dificuldade="dificil" aria-pressed="false">
+          <span class="modo-opcao-nome">Difícil</span><span class="modo-opcao-dica">15 notas ou mais</span>
+        </button>
+      </div>
       <button id="start-btn" class="start-btn" disabled>Iniciar partida</button>
     </section>
 

@@ -252,3 +252,49 @@ Decisões aplicadas no código (pianoplayground/src):
 - Comprimento: alguns níveis 3 passaram de 14 notas (até 20, Garota de Ipanema), para a frase terminar no fim da palavra. As bolinhas quebram linha se precisarem (flex-wrap).
 - Confiança baixa, conferir de ouvido primeiro: APT. (o "a-pa-teu" pode ser a segunda voz), Manchild (ligação nota-sílaba não confirmada), The Fate of Ophelia (a primeira nota pode ser da introdução) e Girl Like Me (fez pouco sucesso; pode seguir desconhecida). Golden, POP/STARS, PoPiPo e See You Again têm uma só fonte de notas.
 - Conferido: todas as notas entre 48 e 72 e cada nível começa como o anterior (script). tsc e build. O som não foi ouvido.
+
+## Ghostbusters volta ao riff de 02/12 (11/12/2026)
+
+- Pedido da equipe nos ajustes finais. O canto "Who you gonna call?" (07/12, restaurado mais cedo no mesmo dia) e o riff do baixo (09/12) não passaram no teste de ouvido. Voltou a versão de 02/12, o riff de abertura em Ré: Ré-Ré-Fá#-Ré-Mi-Dó-Ré e a resposta Ré-Ré-Ré-Ré-Dó-Mi-Ré, 4, 7 e 14 notas, 64 bpm. Fonte: pianoletternotes.blogspot.com. Notas tiradas do commit a85a3bf.
+- Fica como escolhida pela equipe: não mexer sem pedido.
+
+## Retiradas Sua Boca Mente e Ai Se Eu Te Pego; lista de refino revista (11/12/2026)
+
+- Retiradas a pedido da equipe: "Sua Boca Mente" (sem transcrição confiável do refrão) e "Ai Se Eu Te Pego" (estava entre as aprovadas, saiu mesmo assim). O banco fica com 35 melodias. Se voltarem, as notas estão no histórico do git (commit 11392b7).
+- A lista antiga de "suspeitos" no meio de melodies.js falava de versões e músicas que já saíram (Perry, Bluey); foi trocada por um apontamento para esta seção.
+- Lista revista das 18 que não estão aprovadas (estimativa, sem teste com público e sem ouvir o som):
+  - Sugestão de retirada (pouco conhecidas do público do evento ou transcrição sem confiança, mesmo depois de duas tentativas): Girl Like Me, Manchild, POP/STARS, PoPiPo, The Fate of Ophelia.
+  - Ouvir antes de decidir (transcrição duvidosa, mas música muito conhecida): APT. (o "a-pa-teu" pode ser a segunda voz) e Golden (fonte única de notas).
+  - Refino só de ouvido, se algo soar estranho (fonte boa, risco baixo): Mario, Pokémon, Stranger Things, Seven Nation Army, Dancing Queen, Hakuna Matata, Gangsta's Paradise, See You Again, Garota de Ipanema, Fico Assim Sem Você, Evidências.
+- Aprovadas, não mexer sem pedido: as 16 que sobraram da lista de 09/12 e o Ghostbusters.
+
+## Resposta do jogador durante a última nota da demonstração (11/12/2026)
+
+- Problema: a vez do jogador só abria depois que a última nota da demonstração terminava de soar (até 2 tempos, quase 2 s a 64 bpm). Quem começava a responder assim que ouvia essa nota perdia a primeira nota da resposta (era descartada), e a segunda passava a ser conferida contra a primeira da melodia: "nota errada" com a resposta certa.
+- Correção (game.js): a partir do momento em que a última nota da demonstração aparece, as notas do jogador soam e ficam guardadas; quando a vez abre, são conferidas na ordem, como se tivessem sido tocadas ali. Notas tocadas antes da última nota continuam ignoradas, com a faixa "Memorize" balançando.
+- Um editor de melodias por nome de nota foi feito e retirado no mesmo dia, a pedido da equipe (a entrada de notas dele não ficou boa). Ajustes de melodia voltam a ser feitos direto no melodies.js.
+
+## Retiradas seis músicas e a conferência das melodias (11/12/2026)
+
+- Retiradas a pedido da equipe: Liga pra Mim, Fico Assim Sem Você, Girl Like Me, APT., Garota de Ipanema e Aquarela. Liga pra Mim e Aquarela estavam entre as aprovadas e saíram mesmo assim. O banco fica com 29 melodias. As notas continuam no histórico do git, caso alguma volte.
+- A "Conferência das melodias" da gaveta (conferencia.js, temporária desde 07/12) saiu, também a pedido da equipe.
+- A relação de notas de cada música, dividida em fácil, média e difícil, está em genius-dificuldade-por-notas.md.
+
+## GTA San Andreas incluída como teste (11/12/2026)
+
+- Pedido da equipe, para teste: o tema de GTA San Andreas (Michael Hunter), a melodia que entra depois da introdução. A equipe indicou o trecho a partir de 0:45 do vídeo de referência; como não há como ouvir o vídeo, a correspondência com esse minuto não foi conferida.
+- Fonte única: tablatura de ukulele em ukulele-tabs.com (Kaminari, 2022). Não havia transcrição melhor em fonte aberta: as tablaturas de guitarra do Ultimate Guitar saíram do ar, a do Acousterr só abre num player e os MIDIs do MIDI Show pedem login. A equipe escolheu tentar a tablatura mesmo assim.
+- Frase 1: Ré Ré Ré-Mib-Ré-Dó Ré; frase 2: Sib Dó-Sib Dó Ré Sol Dó Sib Sol. Uma oitava abaixo da tablatura (55 a 63). 7, 12 e 16 notas, 90 bpm (a tablatura marca 98; baixado porque a frase tem semicolcheias). Ritmo estimado pelo espaçamento das colunas da tablatura.
+- Confiança baixa: ouvir antes de deixar no evento. Entra como difícil na tabela de dificuldade (16 notas).
+
+## Dificuldade na tela inicial; modo fácil passa a se chamar Tutorial (11/12/2026)
+
+- Pedido da equipe: a divisão por dificuldade (genius-dificuldade-por-notas.md) vira escolha de quem joga, na tela inicial. O "modo fácil" passa a se chamar Tutorial; a mudança é só de nome. As fases continuam duas, Tutorial e Desafio, e o tutorial continua obrigatório antes do desafio.
+- Uma primeira versão no mesmo dia pôs Tutorial, Fácil, Médio e Difícil como quatro modos separados, o que deixava pular o tutorial. Foi corrigida a pedido da equipe.
+- Tela inicial: três botões acima do Iniciar partida, Fácil (até 10 notas no estágio 3), Médio (11 a 14) e Difícil (15 ou mais). A opção marcada fica em creme; o amarelo continua só no Iniciar partida. Os botões somem durante a partida. A gaveta tem a mesma escolha, em sincronia, ao lado de Tutorial/Desafio.
+- A dificuldade vale para o tutorial e para o desafio que vem em seguida: o sorteio só pega músicas do grupo, e o desafio continua com a mesma música vencida no tutorial (Avançar para o desafio).
+- O grupo de cada música é calculado pela quantidade de notas do estágio 3 (dificuldadeDe, em melodies.js), não escrito à mão: música nova ou reescrita cai sozinha no grupo certo. Hoje: 7 fáceis, 14 médias e 9 difíceis.
+- A pílula do topo mostra fase e dificuldade: "Tutorial médio · Estágio 1 de 3", "Desafio médio · Estágio 2 de 3".
+- Tutorial obrigatório: o Iniciar partida da tela inicial começa sempre pelo tutorial, mesmo depois de uma partida de desafio interrompida (ESC). Trocar a dificuldade também volta ao tutorial. A exceção é a equipe marcar Desafio na gaveta: o próximo Iniciar partida começa direto no desafio, uma vez.
+- "Nova partida" no fim do desafio (rodízio do estande) volta à tela inicial no tutorial, em vez de já começar uma partida: a próxima pessoa escolhe a dificuldade antes.
+- Os brindes não mudaram: valem igual nas três dificuldades, pelo estágio alcançado no desafio.

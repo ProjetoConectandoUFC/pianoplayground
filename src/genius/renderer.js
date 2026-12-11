@@ -1,8 +1,7 @@
 import { buildPiano, clearAll, setKeyLabels } from './piano.js';
 import { initMidi, on as onMidi } from './midi.js';
-import { pickRandomMelody, resolveMelody, MELODIES } from './melodies.js';
+import { pickRandomMelody, resolveMelody, MELODIES, DIFICULDADES } from './melodies.js';
 import * as Game from './game.js';
-import { montarConferencia } from './conferencia.js'; // CONFERÊNCIA (temporário)
 import {
   primeAudio,
   playWinJingle,
@@ -66,6 +65,9 @@ export function initGenius() {
     settingsMelodias: document.getElementById('settings-melodias'),
     modoBtns: Array.from(document.querySelectorAll('#settings-panel [data-modo]')),
     modoDica: document.getElementById('setting-modo-dica'),
+    // Dificuldade: os botões da tela inicial e os da gaveta (data-dificuldade)
+    dificuldadeBtns: Array.from(document.querySelectorAll('[data-dificuldade]')),
+    dificuldadeInicial: document.getElementById('dificuldade-inicial'),
   };
 
   const MAX_LEVEL = 3;
@@ -93,17 +95,25 @@ export function initGenius() {
   let currentLevel = 1;
   let lastMelodyId = null;
   let nextAction = 'restart'; // 'continue' | 'restart' | 'desafio' | 'repetir' | 'rodizio'
-  let nextAction2 = null;     // ação do botão secundário (só no fim do modo fácil)
+  let nextAction2 = null;     // ação do botão secundário (só no fim do tutorial)
   // Avanço automático entre estágios (07/12/2026): o cartão "Estágio N
   // conquistado!" passa sozinho em 3 s, para a fila do estande andar sem
   // depender de alguém clicar. O botão continua e adianta o avanço.
   const AVANCO_AUTO_S = 3;
   let avancoTimer = null;
 
-  // Modo de jogo: 'facil' (2, 4 e 6 notas) ou 'desafio' (as versões completas
-  // de cada nível, o funcionamento original). O jogo sempre abre no fácil;
-  // a troca é pela gaveta ou pelo convite ao fim do modo fácil.
-  let modo = 'facil';
+  // Modo de jogo: 'tutorial' (2, 4 e 6 notas) ou 'desafio' (as versões completas
+  // de cada nível, o funcionamento original). O tutorial se chamava "modo
+  // fácil" até 11/12/2026 (só o nome mudou). O jogo sempre abre no tutorial;
+  // a troca é pela gaveta ou pelo convite ao fim do tutorial.
+  let modo = 'tutorial';
+  // Dificuldade (11/12/2026): escolhida na tela inicial, vale para o tutorial e
+  // para o desafio que vem em seguida. Só sorteia músicas do próprio grupo,
+  // pela quantidade de notas (dificuldadeDe, em melodies.js).
+  let dificuldade = 'facil';
+  // A equipe marcou Desafio na gaveta: o próximo Iniciar partida pula o tutorial
+  let desafioPelaGaveta = false;
+  const ROTULO_DIFICULDADE = { facil: 'fácil', medio: 'médio', dificil: 'difícil' };
   // Modo tomate: começa desligado a cada execução; liga pela gaveta.
   let tomatoMode = false;
   // Invalida a derrota "atrasada" do modo tomate (o cartão espera os
@@ -112,7 +122,7 @@ export function initGenius() {
   initTomates(ui.tomates);
 
   const MODO_DICAS = {
-    facil: 'Fácil: 2, 4 e 6 notas nos três estágios. Ao vencer os três, o jogo oferece o modo desafio.',
+    tutorial: 'Tutorial: 2, 4 e 6 notas nos três estágios. Ao vencer os três, o jogo oferece o desafio.',
     desafio: 'Desafio: as melodias completas de cada estágio, valendo os brindes.',
   };
 
@@ -126,8 +136,9 @@ export function initGenius() {
   function setMessage(text) { ui.message.textContent = text; }
   function setMelodyName(text) { ui.melodyName.textContent = text; }
 
-  function showStageIndicator(level) {
-    const rotuloModo = modo === 'facil' ? 'Fácil' : 'Desafio';
+  // fase: o que a pílula anuncia (na tela inicial, o que o Iniciar partida vai começar)
+  function showStageIndicator(level, fase = modo) {
+    const rotuloModo = `${fase === 'tutorial' ? 'Tutorial' : 'Desafio'} ${ROTULO_DIFICULDADE[dificuldade]}`;
     ui.stageIndicator.innerHTML = `<span class="stage-modo">${rotuloModo} · </span>Estágio ${level} de ${MAX_LEVEL}`;
     ui.stageIndicator.classList.remove('hidden', 'lv1', 'lv2', 'lv3');
     ui.stageIndicator.classList.add(`lv${level}`);
@@ -249,10 +260,10 @@ export function initGenius() {
 
   function setOverlayBadge(tier) {
     ui.overlayBadge.style.display = 'inline-block';
-    // No modo fácil não há brindes: a etiqueta só diz o modo.
-    if (modo === 'facil') {
+    // No tutorial não há brindes: a etiqueta só diz o modo.
+    if (modo === 'tutorial') {
       ui.overlayBadge.className = 'tier-badge facil';
-      ui.overlayBadge.textContent = 'Modo fácil';
+      ui.overlayBadge.textContent = 'Tutorial';
       return;
     }
     ui.overlayBadge.className = `tier-badge t${tier}`;
@@ -277,18 +288,18 @@ export function initGenius() {
     ui.overlayStars.style.display = 'none';
   }
 
-  // Fim do modo fácil com os três estágios vencidos: convite ao desafio.
+  // Fim do tutorial com os três estágios vencidos: convite ao desafio.
   function showEasyComplete() {
     ui.overlay.classList.remove('hidden', 'lose', 'win');
     ui.overlay.classList.add('win', 'champion');
-    ui.overlayTitle.textContent = 'Modo fácil concluído!';
+    ui.overlayTitle.textContent = 'Tutorial concluído!';
     ui.overlayTitle.className = 'overlay-title win';
     setOverlayBadge(3);
     esconderPontuacao();
-    ui.overlaySub.textContent = 'Você venceu os três estágios. Que tal encarar as melodias completas no modo desafio?';
-    ui.overlayBtn.textContent = 'Avançar para o modo desafio →';
+    ui.overlaySub.textContent = 'Você venceu os três estágios. Que tal encarar as melodias completas no desafio?';
+    ui.overlayBtn.textContent = 'Avançar para o desafio →';
     nextAction = 'desafio';
-    showSecondButton('Jogar o fácil de novo', 'restart');
+    showSecondButton('Jogar o tutorial de novo', 'restart');
   }
 
   function showInterimWin({ level }) {
@@ -325,7 +336,8 @@ export function initGenius() {
     setOverlayBadge(3);
     esconderPontuacao();
     ui.overlaySub.textContent = 'Procure nossa equipe no stand pra retirar o Brinde Premium!';
-    // Fim do desafio: a próxima pessoa começa do fácil, com outra música
+    // Fim do desafio: a próxima pessoa volta à tela inicial para escolher a
+    // dificuldade e começa pelo tutorial
     ui.overlayBtn.textContent = 'Nova partida';
     nextAction = 'rodizio';
   }
@@ -354,8 +366,8 @@ export function initGenius() {
     ui.overlayScore.style.display = 'none';
     ui.overlayStars.style.display = 'none';
 
-    if (modo === 'facil') {
-      // Sem brindes no modo fácil: só o incentivo para tentar de novo.
+    if (modo === 'tutorial') {
+      // Sem brindes no tutorial: só o incentivo para tentar de novo.
       ui.overlay.classList.remove('win');
       ui.overlay.classList.add('lose');
       ui.overlayTitle.textContent = tomatoTitle() || 'Quase lá!';
@@ -385,8 +397,8 @@ export function initGenius() {
     // Sem brinde: o principal é tentar de novo a mesma música. Com brinde, o
     // principal segue sendo a nova partida (a fila do estande anda) e a
     // repetição fica como segunda opção.
-    // "Nova partida" no desafio sempre faz o rodízio: volta ao fácil com
-    // outra música.
+    // "Nova partida" no desafio sempre faz o rodízio: volta à tela inicial,
+    // no tutorial, para a próxima pessoa escolher a dificuldade.
     if (tier === 0) {
       ui.overlayBtn.textContent = 'Tentar a mesma música';
       nextAction = 'repetir';
@@ -403,6 +415,8 @@ export function initGenius() {
     const enabled = inputReady() && idle;
     ui.startBtn.disabled = !enabled;
     ui.startBtn.style.display = idle ? '' : 'none';
+    // A escolha de dificuldade da tela inicial só aparece antes da partida
+    if (ui.dificuldadeInicial) ui.dificuldadeInicial.classList.toggle('hidden', !idle);
     // A lista de melodias (na gaveta) só vale antes da demonstração começar
     if (ui.settingsMelodias) ui.settingsMelodias.disabled = !pickerAllowed();
   }
@@ -439,7 +453,9 @@ export function initGenius() {
         hideCountdown();
         esconderFase();
         // Antes da partida a pílula já mostra o estágio de partida (layout aprovado)
-        showStageIndicator(1);
+        // e a fase que o Iniciar partida vai começar (o tutorial, salvo o
+        // Desafio marcado na gaveta)
+        showStageIndicator(1, desafioPelaGaveta ? 'desafio' : 'tutorial');
         hideOverlay();
         setMelodyName('');
         ui.message.classList.remove('pulse');
@@ -477,7 +493,7 @@ export function initGenius() {
         if (payload.level < MAX_LEVEL) {
           showInterimWin(payload);
           playWinJingle();
-        } else if (modo === 'facil') {
+        } else if (modo === 'tutorial') {
           showEasyComplete(payload);
           playChampionJingle();
           startConfetti();
@@ -596,7 +612,7 @@ export function initGenius() {
     // No nível 1, ou se o modo é random, sorteamos uma melodia nova.
     // Caso contrário, mantemos a melodia base e tocamos a versão do nível atual.
     if (level === 1 || !sameMelodyMode || !currentBaseMelody) {
-      currentBaseMelody = pickRandomMelody(lastMelodyId);
+      currentBaseMelody = pickRandomMelody(lastMelodyId, dificuldade);
       lastMelodyId = currentBaseMelody.id;
     }
 
@@ -654,7 +670,15 @@ export function initGenius() {
     startRoundAtLevel(currentLevel);
   }
 
-  ui.startBtn.addEventListener('click', startNewGame);
+  // Iniciar partida pela tela inicial começa sempre pelo tutorial (obrigatório
+  // antes do desafio), mesmo que a partida anterior tenha sido interrompida no
+  // desafio. A exceção é a equipe ter marcado Desafio na gaveta depois disso
+  // (desafioPelaGaveta, declarado junto do modo).
+  ui.startBtn.addEventListener('click', () => {
+    if (!desafioPelaGaveta) setModo('tutorial', { silencioso: true });
+    desafioPelaGaveta = false;
+    startNewGame();
+  });
 
   function runAction(action) {
     Game.abort();
@@ -663,16 +687,17 @@ export function initGenius() {
       startRoundAtLevel(currentLevel);
     } else if (action === 'desafio') {
       // O desafio começa com a mesma música que o jogador acabou de vencer
-      // no modo fácil, agora com as melodias completas.
+      // no tutorial (do mesmo grupo de dificuldade), agora com as melodias completas.
       setModo('desafio', { silencioso: true });
       currentLevel = 1;
       if (currentBaseMelody) startRoundWithBase(currentBaseMelody, 1);
       else startNewGame();
     } else if (action === 'rodizio') {
-      // Rodízio do estande: "Nova partida" no desafio volta ao modo fácil e
-      // sorteia outra música (pickRandomMelody já evita repetir a última).
-      setModo('facil', { silencioso: true });
-      startNewGame();
+      // Rodízio do estande: "Nova partida" no desafio volta à tela inicial no
+      // tutorial (desde 11/12/2026 não começa sozinho: a próxima pessoa escolhe
+      // a dificuldade antes). pickRandomMelody evita repetir a última música.
+      setModo('tutorial', { silencioso: true });
+      showStageIndicator(1);
     } else if (action === 'repetir') {
       // Mesma música, mesmo modo, do estágio 1
       currentLevel = 1;
@@ -699,12 +724,12 @@ export function initGenius() {
   // Trocar de modo zera a partida (volta à tela inicial), exceto quando o
   // próprio jogo faz a troca para começar o desafio em seguida.
   function setModo(novo, { silencioso = false } = {}) {
-    if (novo !== 'facil' && novo !== 'desafio') return;
+    if (novo !== 'tutorial' && novo !== 'desafio') return;
     const mudou = novo !== modo;
     modo = novo;
     syncModoUi();
     if (!mudou) return;
-    dlog('info', `Modo de jogo: ${modo === 'facil' ? 'fácil' : 'desafio'}`);
+    dlog('info', `Modo de jogo: ${modo === 'tutorial' ? 'tutorial' : 'desafio'}`);
     if (!silencioso) {
       Game.abort();
       showStageIndicator(1);
@@ -714,9 +739,40 @@ export function initGenius() {
     b.addEventListener('click', (e) => {
       e.currentTarget.blur();
       setModo(b.dataset.modo);
+      desafioPelaGaveta = b.dataset.modo === 'desafio';
     });
   }
   syncModoUi();
+
+  // ─── Dificuldade (tela inicial e gaveta) ───
+  function syncDificuldadeUi() {
+    for (const b of ui.dificuldadeBtns) {
+      const on = b.dataset.dificuldade === dificuldade;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  // Trocar a dificuldade zera a partida (volta à tela inicial) e recomeça
+  // pelo tutorial: o tutorial é obrigatório antes do desafio.
+  function setDificuldade(nova) {
+    if (!DIFICULDADES.includes(nova)) return;
+    const mudou = nova !== dificuldade;
+    dificuldade = nova;
+    syncDificuldadeUi();
+    if (!mudou) return;
+    dlog('info', `Dificuldade: ${ROTULO_DIFICULDADE[dificuldade]}`);
+    if (Game.getState() !== Game.States.IDLE) Game.abort();
+    desafioPelaGaveta = false;
+    setModo('tutorial', { silencioso: true });
+    showStageIndicator(1);
+  }
+  for (const b of ui.dificuldadeBtns) {
+    b.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      setDificuldade(b.dataset.dificuldade);
+    });
+  }
+  syncDificuldadeUi();
 
   // Atalhos de teclado:
   //   ESC: fecha o picker; senão fecha a gaveta; senão aborta a rodada atual
@@ -787,9 +843,6 @@ export function initGenius() {
     if (e.target.checked) showDebugPanel();
     else hideDebugPanel();
   });
-
-  // CONFERÊNCIA (temporário): seção "Conferência das melodias" na gaveta.
-  montarConferencia({ painel: ui.settingsPanel, fecharGaveta: closeSettings });
 
   setupDebugUi();
   initMidi();

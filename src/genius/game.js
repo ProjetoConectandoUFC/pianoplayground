@@ -41,6 +41,14 @@ let inputIndex = 0;
 let generation = 0;
 let watchdog = null;
 
+// Notas tocadas enquanto a última nota da demonstração ainda soa (11/12/2026).
+// Antes eram descartadas: quem começava a responder assim que ouvia a última
+// nota perdia a primeira, e a segunda era conferida contra a primeira da
+// melodia, virando "nota errada" mesmo com a resposta certa. Agora elas ficam
+// guardadas e contam assim que a vez do jogador abre.
+let aceitaAntecipada = false;
+let notasAntecipadas = [];
+
 // Classe de pitch (0=C, 1=C#, 2=D, …, 11=B), ignorando oitava.
 function pitchClass(midi) {
   return ((midi % 12) + 12) % 12;
@@ -103,6 +111,8 @@ async function playDemo(melody, gen) {
     if (gen !== generation) return;
     playNote(note.midi, noteMs);
     flash(note.midi, noteMs, 'demo');
+    // A última nota já foi mostrada: daqui em diante a resposta pode começar.
+    if (i === melody.notes.length - 1) aceitaAntecipada = true;
     emit('progresso', { fase: 'demo', feitas: i + 1, total: melody.notes.length });
   }
   const last = melody.notes[melody.notes.length - 1];
@@ -117,6 +127,8 @@ export async function startRound(melody, level = 1) {
   expectedOnsets = computeOnsets(melody);
   inputTimes = [];
   inputIndex = 0;
+  aceitaAntecipada = false;
+  notasAntecipadas = [];
   dlog('info', `── nova rodada: "${melody.name}" (nível ${level}, ${melody.notes.length} notas, ${melody.bpm} BPM) ──`);
   const seq = melody.notes.map(n => midiName(n.midi)).join(' ');
   dlog('info', `sequência esperada: ${seq}`);
@@ -146,6 +158,14 @@ export async function startRound(melody, level = 1) {
   // Sinal sonoro curto de "sua vez" (sem atraso: a entrada já está aberta)
   playSuaVez();
   armWatchdog(9000);
+  // Confere, na ordem, o que foi tocado durante a última nota da demonstração.
+  aceitaAntecipada = false;
+  const antecipadas = notasAntecipadas;
+  notasAntecipadas = [];
+  for (const nota of antecipadas) {
+    if (currentState !== States.INPUT) break;
+    handleNoteOn(nota);
+  }
 }
 
 function computeRhythmScore() {
@@ -216,7 +236,14 @@ function finishLose(reason, kind = 'tempo') {
 let playerSound = true;
 export function setPlayerSound(on) { playerSound = !!on; }
 
-export function handleNoteOn({ midi, time }) {
+export function handleNoteOn({ midi, time, jaSoou = false }) {
+  if (currentState === States.DEMO && aceitaAntecipada) {
+    dlog('info', `noteOn antecipado guardado: ${midiName(midi)} (conta quando a vez abrir)`);
+    // Soa na hora, como qualquer nota do jogador.
+    if (playerSound) playNote(midi, 420);
+    notasAntecipadas.push({ midi, time, jaSoou: true });
+    return;
+  }
   if (currentState !== States.INPUT) {
     dlog('ignored', `noteOn ignorado: estado=${currentState} (nota ${midiName(midi)})`);
     // Tocou antes da hora: a faixa "Memorize" balança (renderer.js)
@@ -235,7 +262,7 @@ export function handleNoteOn({ midi, time }) {
   const beatMs = 60000 / currentMelody.bpm;
   // A nota que o jogador tocou soa de verdade (inclusive a errada: ouvir a
   // diferença também ensina). Duração igual à da demonstração.
-  if (playerSound) playNote(midi, gotPc === wantPc ? expected.beats * beatMs * 0.75 : 420);
+  if (playerSound && !jaSoou) playNote(midi, gotPc === wantPc ? expected.beats * beatMs * 0.75 : 420);
 
   if (gotPc !== wantPc) {
     dlog('err', `→ REJEITADO (classes ${wantPc} ≠ ${gotPc})`);
@@ -259,6 +286,8 @@ export function handleNoteOn({ midi, time }) {
 
 export function abort() {
   generation++; // cancela qualquer fluxo async em curso
+  aceitaAntecipada = false;
+  notasAntecipadas = [];
   clearWatchdog();
   setState(States.IDLE, null);
 }

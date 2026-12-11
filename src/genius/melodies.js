@@ -61,12 +61,19 @@
 // Aprovadas, NÃO MEXER sem pedido: simpsons, star-wars (pode mudar um pouco),
 // imperial-march, pirates (mais ou menos), pink-panther, mission-impossible,
 // smoke-on-the-water, teen-spirit, phineas-e-ferb, in-the-end, asa-branca,
-// ai-se-eu-te-pego, aquarela, anna-julia, liga-pra-mim, mii-channel,
+// anna-julia, mii-channel,
 // sarias-song. Regra nova: vale o trecho mais tocado, refrão OU riff marcante.
+// Também NÃO MEXER: ghostbusters (riff de 02/12, escolhido pela equipe em 11/12).
 // Reescritas com transcrição nova (fonte em cada entrada): as outras 19.
-// sua-boca-mente ficou como estava: sem transcrição aberta confiável.
+// 11/12/2026: sua-boca-mente e ai-se-eu-te-pego retiradas a pedido da equipe.
+// São 35 melodias.
+// 11/12/2026: liga-pra-mim, fico-assim-sem-voce, girl-like-me, apt,
+// garota-de-ipanema e aquarela retiradas a pedido da equipe. São 29.
+// 11/12/2026: gta-san-andreas incluída como teste (confiança baixa). São 30.
 // Andamentos de 72 a 100: alguns passam da faixa 55-80 porque o ritmo
-// corrido é o que identifica (Mario, Ghostbusters, Stranger Things).
+// corrido é o que identifica (Mario, Stranger Things).
+// 11/12/2026: ghostbusters voltou à versão de 02/12 (riff de abertura em Ré),
+// a única que passou no teste de ouvido da equipe.
 
 export const MELODIES = [
   {
@@ -281,30 +288,32 @@ export const MELODIES = [
     },
   },
   {
-    // Reescrita em 09/12/2026: o gancho cantado não foi reconhecido (o
-    // "Ghostbusters!" é gritado, sem altura). Agora é o riff do baixo e do
-    // sintetizador que toca a música inteira: Si Si Ré Ré# Fá# Lá Sol#, duas
-    // vezes. Si, tom original, duas oitavas acima do baixo (59 a 69).
-    // Fontes: pianoletternotes.blogspot.com (Ghostbusters theme, hard, em Ré:
-    // d d f F# a c b) e bigbasstabs.com (tablatura do baixo em Si).
+    // Restaurada em 11/12/2026 a pedido da equipe: volta a versão de 02/12, o
+    // riff de abertura em Ré: Ré-Ré-Fá#-Ré-Mi-Dó-Ré, seguido da resposta
+    // Ré-Ré-Ré-Ré-Dó-Mi-Ré. Foi a única que passou no teste de ouvido; o canto
+    // "Who you gonna call?" (07/12) e o riff do baixo (09/12) não passaram.
+    // Notas conferidas em pianoletternotes.blogspot.com (Ghostbusters Theme,
+    // mão direita). Versão do commit a85a3bf.
     id: 'ghostbusters',
     name: 'Ghostbusters',
-    bpm: 84,
+    bpm: 64,
     versions: {
       1: [
-        { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
-        { midi: 66, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 68, beats: 2 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 62, beats: 1.5 },
       ],
       2: [
-        { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
-        { midi: 66, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 68, beats: 1 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 }, { midi: 66, beats: 2 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 2 },
       ],
       3: [
-        { midi: 59, beats: 0.5 }, { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
-        { midi: 66, beats: 0.5 }, { midi: 69, beats: 1 }, { midi: 68, beats: 1 }, { midi: 59, beats: 0.5 },
-        { midi: 59, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 }, { midi: 66, beats: 0.5 },
-        { midi: 69, beats: 1 }, { midi: 68, beats: 2 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 64, beats: 1 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 1.5 },
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 64, beats: 0.5 },
+        { midi: 62, beats: 2 },
       ],
     },
   },
@@ -540,20 +549,9 @@ export const MELODIES = [
   // entrada, com os MIDIs do material removido anotados para o caso de
   // o padrão mudar um dia). Nenhuma música precisou ser removida.
   //
-  // (09/12/2026: golden, fate-of-ophelia, pop-stars e popipo foram reescritas
-  // pela revisão de reconhecimento; os suspeitos abaixo são das versões antigas.)
-  // SUSPEITOS DESTE LOTE (mesma lógica da revisão de 19/08 — dúvida
-  // registrada é melhor que palpite silencioso):
-  //   golden ......... as OITAVAS da 2ª célula ("now I'm shinin'") são
-  //                    leitura minha; as fontes dão as letras sem oitava.
-  //   fate-of-ophelia  o fecho "li-a" (F-E) veio de fonte única.
-  //   popipo ......... fonte única; o padrão bate sílaba a sílaba com o
-  //                    "po pi po", mas ninguém conferiu de ouvido.
-  //   perry .......... registro baixo/metais comprimido de propósito e
-  //                    resposta dos metais simplificada; ver nota.
-  //   bluey .......... nível 3 termina na 5ª (B) porque o tema é um loop
-  //                    sem nota de repouso no trecho; truncamento
-  //                    consciente, como em 'indiana-jones'.
+  // SUSPEITOS: a lista antiga deste lote falava de versões e músicas que já
+  // saíram. A lista atual de refino e retirada fica nas decisões do Genius
+  // (seção de 11/12/2026).
   // =====================================================================
   {
     // Reescrita em 09/12/2026: o trecho anterior (Lá Lá Si Si Si) era o riff
@@ -581,32 +579,6 @@ export const MELODIES = [
         { midi: 69, beats: 1 / 3 }, { midi: 69, beats: 1.5 }, { midi: 69, beats: 1 / 3 }, { midi: 69, beats: 1 / 3 },
         { midi: 69, beats: 1 / 3 }, { midi: 69, beats: 1 / 3 }, { midi: 67, beats: 1 / 3 }, { midi: 67, beats: 1 / 3 },
         { midi: 67, beats: 2 / 3 }, { midi: 66, beats: 2 },
-      ],
-    },
-  },
-  {
-    // Reescrita em 09/12/2026: "Don't you want me" não foi reconhecido. Agora é o
-    // canto "a-pa-teu, a-pa-teu", que o público conhece: Mib Mib Dó, quatro vezes.
-    // Dó menor, tom original (60 a 63). CONFIANÇA BAIXA: no pianoletternotes este
-    // desenho pode ser a segunda voz; o Hooktheory dá o refrão quase todo em Dó,
-    // que no piano viraria uma nota só. Conferir de ouvido.
-    id: 'apt',
-    name: 'APT. (ROSÉ e Bruno Mars)',
-    bpm: 80,
-    versions: {
-      1: [
-        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 2 },
-      ],
-      2: [
-        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 60, beats: 2 },
-      ],
-      3: [
-        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 },
-        { midi: 63, beats: 0.5 }, { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 },
-        { midi: 60, beats: 1 }, { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 60, beats: 2 },
       ],
     },
   },
@@ -939,33 +911,6 @@ export const MELODIES = [
   // POP ATUAL — 07/12/2026, pedido da equipe. Mesma regra: voz do refrão.
   // ---------------------------------------------------------------------
   {
-    // Reescrita em 09/12/2026: o gancho "let it all go" não foi reconhecido. Agora
-    // é a linha cantada do refrão, que sobe Dó# Fá# Sol# Lá e volta. Fá# menor,
-    // tom original (61 a 69). Fonte: pianoletternotes.blogspot.com, extensão
-    // conferida no Hooktheory. Ressalva: a música fez pouco sucesso (Reino Unido,
-    // por volta do 60º lugar) e pode seguir desconhecida para o público.
-    id: 'girl-like-me',
-    name: 'Girl Like Me (PinkPantheress)',
-    bpm: 76,
-    versions: {
-      1: [
-        { midi: 61, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 68, beats: 2 },
-      ],
-      2: [
-        { midi: 61, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 68, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 64, beats: 0.5 }, { midi: 64, beats: 1 }, { midi: 64, beats: 2 },
-      ],
-      3: [
-        { midi: 61, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 68, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 64, beats: 0.5 }, { midi: 64, beats: 1 }, { midi: 64, beats: 2 }, { midi: 61, beats: 0.5 },
-        { midi: 66, beats: 0.5 }, { midi: 68, beats: 0.5 }, { midi: 69, beats: 0.5 }, { midi: 68, beats: 2 },
-      ],
-    },
-  },
-  {
     // Reescrita em 09/12/2026: a versão anterior (só Sol, Lá e Si) não foi
     // reconhecida. Agora é o trecho com a extensão exata do refrão no Hooktheory
     // (Ré4 a Ré5), com o salto de sexta do começo. Sol maior no original, baixada
@@ -989,97 +934,6 @@ export const MELODIES = [
         { midi: 62, beats: 2 }, { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 66, beats: 1 },
         { midi: 64, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 62, beats: 0.5 }, { midi: 64, beats: 0.5 },
         { midi: 66, beats: 0.5 }, { midi: 62, beats: 2 },
-      ],
-    },
-  },
-  // ---------------------------------------------------------------------
-  // MÚSICA BRASILEIRA — 07/12/2026. Nenhuma de 2020 a 2026 tinha a voz em
-  // fonte aberta; estas têm. Fontes em letras (dó ré mi): pianoletternotes,
-  // notasparaflautadoce.blogspot.com e partiturascarlyevandro.wordpress.com.
-  // Fora o pianoletternotes, as fontes não marcam duração: o ritmo daqui é
-  // estimado pela letra e precisa ser conferido de ouvido.
-  // ---------------------------------------------------------------------
-  {
-    // Michel Teló (2011). "Nossa, nossa / Assim você me mata". As três fontes
-    // concordam nas 11 notas (graus 1 1 7 7 6 1 6 1 6 1 6). Transposta de
-    // Si para Sol (64 a 67).
-    id: 'ai-se-eu-te-pego',
-    name: 'Ai Se Eu Te Pego (Michel Teló)',
-    bpm: 72,
-    versions: {
-      1: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 2 },
-      ],
-      2: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 67, beats: 1.5 },
-      ],
-      3: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 1.5 },
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 },
-        { midi: 64, beats: 2 },
-      ],
-    },
-  },
-  {
-    // Reescrita em 09/12/2026: faltavam o Sol repetido e um Mi, e sem eles a frase
-    // perdia o balanço. "Olha que coisa mais linda / mais cheia de graça / é ela,
-    // menina" com a síncopa do lead sheet (Sol pontuado, Mi Mi Mi Ré, Sol
-    // antecipado). Fá maior (62 a 67). Fontes: três blogs de flauta com as notas
-    // iguais (inesmcgutti.jimdofree.com, escaletaelira e gabrielollem33.blogspot).
-    id: 'garota-de-ipanema',
-    name: 'Garota de Ipanema (Tom Jobim)',
-    bpm: 80,
-    versions: {
-      1: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 2 },
-      ],
-      2: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
-        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 2 },
-      ],
-      3: [
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 },
-        { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 67, beats: 1.5 }, { midi: 64, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 64, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 67, beats: 2 },
-      ],
-    },
-  },
-  {
-    // Revisada em 09/12/2026: as notas estavam certas, mas eram poucas. Agora o
-    // refrão inteiro: "Avião sem asa / fogueira sem brasa / sou eu assim sem
-    // você". Ré maior, baixada da fonte em Sol para o salto agudo caber (57 a 69).
-    // Fontes: cifrasparaflauta.wordpress.com e inesmcgutti.jimdofree.com (mesmos
-    // intervalos). Discordam na 3ª nota de "sou eu assim" (Ré ou Mi); ficou Ré.
-    id: 'fico-assim-sem-voce',
-    name: 'Fico Assim Sem Você (Claudinho & Buchecha)',
-    bpm: 80,
-    versions: {
-      1: [
-        { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 2 },
-      ],
-      2: [
-        { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 },
-        { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 66, beats: 2 },
-      ],
-      3: [
-        { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 1 }, { midi: 57, beats: 0.5 }, { midi: 57, beats: 0.5 },
-        { midi: 62, beats: 1 }, { midi: 69, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 66, beats: 1.5 },
-        { midi: 66, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 64, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 2 },
       ],
     },
   },
@@ -1117,31 +971,6 @@ export const MELODIES = [
     },
   },
   {
-    // Toquinho (1983). "Numa folha qualquer / eu desenho um sol", em Sol
-    // (62 a 67). As duas fontes dão o mesmo desenho; a de flauta escreve "fa",
-    // mas a versão em Dó do joanir confirma que é Fá#.
-    // Fontes: joanir.com (Aquarela) e notasparaflautadoce.blogspot.com.
-    id: 'aquarela',
-    name: 'Aquarela (Toquinho)',
-    bpm: 70,
-    versions: {
-      1: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 1.5 },
-      ],
-      2: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 2 },
-      ],
-      3: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 1.5 },
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 67, beats: 1 },
-        { midi: 67, beats: 0.5 }, { midi: 66, beats: 0.5 }, { midi: 64, beats: 2 },
-      ],
-    },
-  },
-  {
     // Los Hermanos (1999). O refrão cantado "Oh, Anna Júlia", duas vezes; o
     // riff da guitarra que vem depois ficou de fora. Baixada 5 semitons para
     // caber no teclado (64 a 69). Fonte: joanir.com (Anna Júlia).
@@ -1163,59 +992,6 @@ export const MELODIES = [
         { midi: 69, beats: 1 }, { midi: 64, beats: 2 },
         { midi: 64, beats: 1 }, { midi: 68, beats: 0.5 }, { midi: 68, beats: 0.5 },
         { midi: 69, beats: 1 }, { midi: 64, beats: 2 },
-      ],
-    },
-  },
-  {
-    // Calcinha Preta, forró de banda (anos 2000). "Liga pra mim / eu tenho
-    // tantas coisas", em Lá menor (64 a 72). Fonte: joanir.com (Liga pra Mim).
-    id: 'liga-pra-mim',
-    name: 'Liga pra Mim (Calcinha Preta)',
-    bpm: 76,
-    versions: {
-      1: [
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 69, beats: 2.5 },
-      ],
-      2: [
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 69, beats: 2.5 },
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 72, beats: 2 },
-      ],
-      3: [
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 69, beats: 2.5 },
-        { midi: 64, beats: 0.5 }, { midi: 67, beats: 0.5 }, { midi: 64, beats: 0.5 },
-        { midi: 72, beats: 1 }, { midi: 71, beats: 0.5 }, { midi: 69, beats: 0.5 },
-        { midi: 67, beats: 2 },
-      ],
-    },
-  },
-  {
-    // Zé Felipe e Ana Castela (2025), a única sertaneja atual com fonte
-    // aberta. O refrão "Quem só me fez chorar? Tu / Quem só me fez beber",
-    // uma oitava abaixo da fonte (55 a 63); o "(A solidão)" do fundo ficou
-    // de fora. Fonte: joanir.com (Sua Boca Mente).
-    id: 'sua-boca-mente',
-    name: 'Sua Boca Mente (Zé Felipe e Ana Castela)',
-    bpm: 72,
-    versions: {
-      1: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 58, beats: 0.5 }, { midi: 57, beats: 1.5 },
-      ],
-      2: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 58, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 55, beats: 1 },
-        { midi: 62, beats: 0.5 }, { midi: 60, beats: 2 },
-      ],
-      3: [
-        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 60, beats: 0.5 },
-        { midi: 58, beats: 0.5 }, { midi: 57, beats: 0.5 }, { midi: 55, beats: 1 },
-        { midi: 62, beats: 0.5 }, { midi: 60, beats: 1.5 },
-        { midi: 63, beats: 0.5 }, { midi: 63, beats: 0.5 }, { midi: 62, beats: 0.5 },
-        { midi: 60, beats: 0.5 }, { midi: 58, beats: 0.5 }, { midi: 57, beats: 2 },
       ],
     },
   },
@@ -1293,25 +1069,73 @@ export const MELODIES = [
       ],
     },
   },
+  {
+    // TESTE, 11/12/2026, pedido da equipe: tema de GTA San Andreas (Michael
+    // Hunter), a melodia que entra depois da introdução (a equipe indicou o
+    // trecho a partir de 0:45 do vídeo de referência; não foi conferido).
+    // Fonte única: tablatura de ukulele em ukulele-tabs.com (Kaminari, 2022,
+    // tempo 98, sem ritmo escrito). Notas lidas da tablatura (afinação A E C g),
+    // ritmo estimado pelo espaçamento das colunas (6 colunas = colcheia).
+    // Frase 1: Ré Ré Ré-Mib-Ré-Dó Ré; frase 2: Sib Dó-Sib Dó Ré Sol Dó Sib Sol.
+    // Uma oitava abaixo da tablatura para caber no teclado (55 a 63). O Ré
+    // grave que abre cada frase na corda C ficou de fora (parece ser
+    // acompanhamento). Confiança baixa: ouvir antes de usar no evento.
+    id: 'gta-san-andreas',
+    name: 'GTA San Andreas',
+    bpm: 90,
+    versions: {
+      1: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
+        { midi: 62, beats: 0.25 }, { midi: 60, beats: 0.25 }, { midi: 62, beats: 1.5 },
+      ],
+      2: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
+        { midi: 62, beats: 0.25 }, { midi: 60, beats: 0.25 }, { midi: 62, beats: 1.5 }, { midi: 58, beats: 0.5 },
+        { midi: 60, beats: 0.25 }, { midi: 58, beats: 0.25 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 1.5 },
+      ],
+      3: [
+        { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.5 }, { midi: 62, beats: 0.25 }, { midi: 63, beats: 0.25 },
+        { midi: 62, beats: 0.25 }, { midi: 60, beats: 0.25 }, { midi: 62, beats: 1.5 }, { midi: 58, beats: 0.5 },
+        { midi: 60, beats: 0.25 }, { midi: 58, beats: 0.25 }, { midi: 60, beats: 0.5 }, { midi: 62, beats: 0.5 },
+        { midi: 55, beats: 0.5 }, { midi: 60, beats: 0.5 }, { midi: 58, beats: 0.5 }, { midi: 55, beats: 2 },
+      ],
+    },
+  },
 ];
 
-export function pickRandomMelody(excludeId) {
-  let pool = MELODIES.filter((m) => m.id !== excludeId);
-  if (pool.length === 0) pool = MELODIES;
+// Dificuldade pela quantidade de notas do estágio 3 (11/12/2026): a divisão
+// da tabela em docs/decisoes/genius-dificuldade-por-notas.md, escolhida na tela
+// inicial. Calculada aqui, e não escrita em cada música, para uma música nova
+// ou reescrita cair sozinha no grupo certo.
+//   fácil: até 10 notas · média: 11 a 14 · difícil: 15 ou mais
+export const DIFICULDADES = ['facil', 'medio', 'dificil'];
+export function dificuldadeDe(melody) {
+  const longa = melody.versions[3] || melody.versions[2] || melody.versions[1];
+  if (longa.length <= 10) return 'facil';
+  if (longa.length <= 14) return 'medio';
+  return 'dificil';
+}
+
+// Sorteia uma música sem repetir a última. Com dificuldade, só as do grupo;
+// sem ela (tutorial), qualquer uma do banco.
+export function pickRandomMelody(excludeId, dificuldade = null) {
+  const grupo = dificuldade ? MELODIES.filter((m) => dificuldadeDe(m) === dificuldade) : MELODIES;
+  let pool = grupo.filter((m) => m.id !== excludeId);
+  if (pool.length === 0) pool = grupo.length ? grupo : MELODIES;
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-// Modo fácil: quantas notas cada estágio usa. As notas são o começo da versão
+// Tutorial (era o modo fácil até 11/12/2026): quantas notas cada estágio usa. As notas são o começo da versão
 // mais longa (nível 3) da mesma música, então a melodia cresce de estágio em
 // estágio (2, depois 4, depois 6 notas) sem precisar de transcrições novas.
-export const NOTAS_MODO_FACIL = { 1: 2, 2: 4, 3: 6 };
+export const NOTAS_TUTORIAL = { 1: 2, 2: 4, 3: 6 };
 
-// modo: 'facil' | 'desafio'. O modo desafio usa as versões escritas para
-// cada nível (o funcionamento original do jogo).
+// modo: 'tutorial' | 'desafio'. O desafio (fácil, médio e difícil na tela
+// inicial) usa as versões escritas para cada nível, o funcionamento original.
 export function resolveMelody(melody, level, modo = 'desafio') {
-  if (modo === 'facil') {
+  if (modo === 'tutorial') {
     const longa = melody.versions[3] || melody.versions[2] || melody.versions[1];
-    const qtd = NOTAS_MODO_FACIL[level] || NOTAS_MODO_FACIL[1];
+    const qtd = NOTAS_TUTORIAL[level] || NOTAS_TUTORIAL[1];
     const notes = longa.slice(0, qtd).map((n) => ({ ...n }));
     // A última nota ganha pelo menos 1,5 tempo: o trecho cortado termina com
     // respiro, em vez de parar seco numa colcheia.
